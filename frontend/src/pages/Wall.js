@@ -148,53 +148,70 @@ const Wall = () => {
     fetchConfessions();
   }, []);
 
-  // Poll for new confessions every 4 seconds
+  // Real-time SSE connection for instant updates
   useEffect(() => {
     if (isLoading) return;
 
-    const pollInterval = setInterval(async () => {
-      try {
-        const response = await axios.get(`${API}/confessions`);
-        const fetchedConfessions = response.data;
-        
-        // Find new confessions
-        const newOnes = fetchedConfessions.filter(
-          (confession) => !loadedIdsRef.current.has(confession.id)
-        );
+    console.log("🔌 Connecting to real-time SSE stream...");
+    const eventSource = new EventSource(`${API}/confessions/stream`);
+    
+    eventSource.onopen = () => {
+      console.log("✅ SSE connection established - real-time updates active!");
+    };
 
-        if (newOnes.length > 0) {
-          console.log(`🆕 ${newOnes.length} new thought(s) detected - finding safe positions...`);
+    eventSource.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        
+        if (data.type === "connected") {
+          console.log("🎯 SSE handshake complete");
+          return;
+        }
+        
+        if (data.type === "new_confession" && data.confession) {
+          const confession = data.confession;
+          
+          // Check if we already have this confession
+          if (loadedIdsRef.current.has(confession.id)) {
+            return;
+          }
+          
+          console.log(`🆕 Real-time confession received: "${confession.text.substring(0, 30)}..."`);
           
           setConfessions(prev => {
             const existingPositions = prev.map(c => c.position);
             console.log(`Current board has ${existingPositions.length} thoughts`);
             
-            const confessionsToAdd = newOnes.map((confession, idx) => {
-              const finalPos = getRandomPosition(existingPositions);
-              existingPositions.push(finalPos);
-              
-              console.log(`✓ New thought ${idx + 1} positioned at SAFE location:`, finalPos);
-              
-              return {
-                ...confession,
-                position: finalPos,
-                startPosition: { top: "110vh", left: finalPos.left },
-                delay: 0,
-                isNew: true,
-              };
-            });
-
-            confessionsToAdd.forEach(c => loadedIdsRef.current.add(c.id));
-            console.log(`✅ All new thoughts positioned with NO overlaps!`);
-            return [...prev, ...confessionsToAdd];
+            const finalPos = getRandomPosition(existingPositions);
+            console.log(`✓ New thought positioned at SAFE location:`, finalPos);
+            
+            const newConfession = {
+              ...confession,
+              position: finalPos,
+              startPosition: { top: "110vh", left: finalPos.left },
+              delay: 0,
+              isNew: true,
+            };
+            
+            loadedIdsRef.current.add(confession.id);
+            console.log(`✅ New thought added with NO overlap - instant real-time update!`);
+            return [...prev, newConfession];
           });
         }
       } catch (error) {
-        console.error("Error polling confessions:", error);
+        console.error("Error processing SSE message:", error);
       }
-    }, 2000); // Poll every 2 seconds for more real-time updates
+    };
 
-    return () => clearInterval(pollInterval);
+    eventSource.onerror = (error) => {
+      console.error("❌ SSE connection error:", error);
+      eventSource.close();
+    };
+
+    return () => {
+      console.log("🔌 Closing SSE connection");
+      eventSource.close();
+    };
   }, [isLoading]);
 
   return (
