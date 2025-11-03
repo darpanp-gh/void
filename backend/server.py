@@ -45,7 +45,7 @@ class Confession(BaseModel):
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class ConfessionCreate(BaseModel):
-    text: str
+    text: str = Field(..., max_length=200, min_length=1)  # Limit to 200 characters
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
