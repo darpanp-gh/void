@@ -165,11 +165,14 @@ frontend:
     file: "/app/frontend/src/pages/Booth.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Minimal submission form with small textarea, arrow submit button in bottom-right corner, subtle borders, lowercase text, IBM Plex Mono font. Perfectly aligned and centered."
+      - working: true
+        agent: "main"
+        comment: "ENHANCED: Added 200 character limit with live counter display. Frontend validation prevents exceeding limit. Text is trimmed before submission. Character counter shows current/max in subtle gray text."
 
   - task: "Thought Board - Enhanced display page (renamed from Wall)"
     implemented: true
