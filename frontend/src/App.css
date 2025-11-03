@@ -216,18 +216,18 @@ body {
 .void-link {
   background: none;
   border: none;
-  color: #333333;
+  color: #444444;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   cursor: none;
   padding: 6px 0;
   transition: all 0.3s ease;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
 }
 
 .void-link:hover {
-  color: #555555;
+  color: #666666;
 }
 
 .void-space {
