@@ -464,9 +464,14 @@ body {
   }
   
   .whisper {
-    opacity: 0.9 !important;
-    cursor: default !important;
-    pointer-events: none !important;
+    opacity: 0.95 !important;
+    cursor: grab !important;
+    pointer-events: auto !important; /* Enable dragging on touch devices */
+    touch-action: none !important;
+  }
+  
+  .whisper-dragging {
+    cursor: grabbing !important;
   }
   
   .whisper-card {
@@ -477,5 +482,6 @@ body {
   .void-landing-link,
   .void-arrow-button {
     cursor: pointer !important;
+    touch-action: auto !important;
   }
 }
