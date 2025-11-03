@@ -295,8 +295,6 @@ const Wall = () => {
 
   return (
     <div className="void-container">
-      <div className="spotlight-wall"></div>
-      
       <div className="void-header">
         <h1 className="void-title">thought board</h1>
         <button onClick={() => navigate("/")} className="void-link">
