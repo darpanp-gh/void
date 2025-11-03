@@ -133,7 +133,7 @@ const Wall = () => {
           };
         });
         
-        console.log(`✅ Loaded ${newConfessions.length} thoughts - ALL visible in viewport!`);
+        console.log(`✅ Loaded ${newConfessions.length} thought cards - Ready to float and drag!`);
         newConfessions.forEach(c => loadedIdsRef.current.add(c.id));
         setConfessions(newConfessions);
       } catch (error) {
