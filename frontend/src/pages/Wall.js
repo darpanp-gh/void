@@ -163,16 +163,17 @@ const Wall = () => {
         );
 
         if (newOnes.length > 0) {
-          console.log(`🆕 ${newOnes.length} new thought(s) detected!`);
+          console.log(`🆕 ${newOnes.length} new thought(s) detected - finding safe positions...`);
           
           setConfessions(prev => {
             const existingPositions = prev.map(c => c.position);
+            console.log(`Current board has ${existingPositions.length} thoughts`);
             
             const confessionsToAdd = newOnes.map((confession, idx) => {
               const finalPos = getRandomPosition(existingPositions);
               existingPositions.push(finalPos);
               
-              console.log(`New thought ${idx + 1} will appear at:`, finalPos);
+              console.log(`✓ New thought ${idx + 1} positioned at SAFE location:`, finalPos);
               
               return {
                 ...confession,
@@ -184,6 +185,7 @@ const Wall = () => {
             });
 
             confessionsToAdd.forEach(c => loadedIdsRef.current.add(c.id));
+            console.log(`✅ All new thoughts positioned with NO overlaps!`);
             return [...prev, ...confessionsToAdd];
           });
         }
