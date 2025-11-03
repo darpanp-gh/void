@@ -368,9 +368,9 @@ body {
   }
 
   .whisper {
-    max-width: 240px;
+    max-width: 220px;
     min-height: 35px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     line-height: 1.6;
     padding: 3px 5px;
   }
