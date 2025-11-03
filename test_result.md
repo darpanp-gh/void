@@ -242,6 +242,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "ANIMATION UPDATE: Removed drift-up animation per user request. All confessions (both initial and real-time) now use simple fade-in animation and appear instantly at their final position. Real-time thoughts appear simultaneously on all connected clients with fade-in effect only, no loading or delay."
+      - working: true
+        agent: "main"
+        comment: "MAJOR FIX - User reported bugs: (1) Fixed initial load - removed staggered animation delays, all texts now appear simultaneously without movement. (2) Fixed viewport visibility - adjusted positioning algorithm to keep all text within visible window (15-70% vertical, 10-70% horizontal on desktop). (3) Fixed scrolling - changed container from overflow:hidden to overflow-y:auto with min-height. (4) Enhanced SSE reliability - added better error handling and connection management. All texts now visible, no movement on load, and real-time updates work without reload."
 
   - task: "Ultra-minimal dark styling"
     implemented: true
