@@ -214,9 +214,11 @@ const Wall = () => {
     };
   }, [isLoading]);
 
-  // Drag handlers for card repositioning (mouse and touch)
+  // Drag handlers for card repositioning (mouse and touch) - optimized for smooth performance
   const handleDragStart = (e, confessionId) => {
     e.preventDefault();
+    e.stopPropagation();
+    
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     
@@ -227,43 +229,67 @@ const Wall = () => {
     setDraggedCard(confessionId);
     setDragOffset({
       x: clientX - rect.left,
-      y: clientY - rect.top
+      y: clientY - rect.top,
+      startX: rect.left,
+      startY: rect.top
     });
   };
 
   const handleDragMove = (e) => {
     if (draggedCard && containerRef.current) {
       e.preventDefault();
-      const containerRect = containerRef.current.getBoundingClientRect();
       
       // Support both mouse and touch
       const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
       const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
       
-      // Calculate new position as percentage
-      const left = ((clientX - containerRect.left - dragOffset.x) / containerRect.width) * 100;
-      const top = ((clientY - containerRect.top - dragOffset.y) / containerRect.height) * 100;
+      // Calculate movement delta
+      const deltaX = clientX - dragOffset.startX - dragOffset.x;
+      const deltaY = clientY - dragOffset.startY - dragOffset.y;
       
-      // Update position in state - use requestAnimationFrame for smooth performance
-      requestAnimationFrame(() => {
-        setConfessions(prev =>
-          prev.map(c =>
-            c.id === draggedCard
-              ? {
-                  ...c,
-                  position: {
-                    left: `${Math.max(0, Math.min(90, left))}%`,
-                    top: `${Math.max(0, Math.min(85, top))}%`
-                  }
-                }
-              : c
-          )
-        );
-      });
+      // Apply transform directly to the element (no state update during drag)
+      const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
+      if (draggedElement) {
+        draggedElement.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(1.03)`;
+      }
     }
   };
 
-  const handleDragEnd = () => {
+  const handleDragEnd = (e) => {
+    if (!draggedCard || !containerRef.current) return;
+    
+    // Support both mouse and touch
+    const clientX = e.type.includes('touch') ? e.changedTouches[0].clientX : e.clientX;
+    const clientY = e.type.includes('touch') ? e.changedTouches[0].clientY : e.clientY;
+    
+    const containerRect = containerRef.current.getBoundingClientRect();
+    
+    // Calculate final position as percentage
+    const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
+    if (draggedElement) {
+      const rect = draggedElement.getBoundingClientRect();
+      const left = ((rect.left - containerRect.left) / containerRect.width) * 100;
+      const top = ((rect.top - containerRect.top) / containerRect.height) * 100;
+      
+      // Update state with final position
+      setConfessions(prev =>
+        prev.map(c =>
+          c.id === draggedCard
+            ? {
+                ...c,
+                position: {
+                  left: `${Math.max(0, Math.min(90, left))}%`,
+                  top: `${Math.max(0, Math.min(85, top))}%`
+                }
+              }
+            : c
+        )
+      );
+      
+      // Reset transform
+      draggedElement.style.transform = '';
+    }
+    
     setDraggedCard(null);
   };
 
