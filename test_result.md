@@ -219,10 +219,10 @@ frontend:
         agent: "main"
         comment: "Generates random positions for confessions across viewport. Adjusts ranges for mobile (60-70% width) vs desktop (80% width). Each confession gets unique position on load."
 
-  - task: "Real-time confession polling"
+  - task: "Real-time confession updates via SSE"
     implemented: true
     working: true
-    file: "/app/frontend/src/pages/Wall.js"
+    file: "/app/frontend/src/pages/Wall.js, /app/backend/server.py"
     stuck_count: 0
     priority: "high"
     needs_retesting: true
@@ -233,6 +233,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "ENHANCED: Reduced polling interval to 2 seconds for more real-time updates. New thoughts instantly appear when submitted and fade into free positions only. Console logging added to track real-time positioning. Improved drift animation smoothness."
+      - working: true
+        agent: "main"
+        comment: "REAL-TIME SSE IMPLEMENTATION: Completely replaced polling with Server-Sent Events (SSE) for instant real-time updates. Backend: Added /api/confessions/stream endpoint with asyncio queues to broadcast new confessions to all connected clients. Frontend: Replaced setInterval polling with EventSource to receive instant push notifications. New confessions appear IMMEDIATELY with drift-up animation without any polling delay. Maintains all existing positioning, overlap detection, and scrollable behavior."
 
   - task: "Ultra-minimal dark styling"
     implemented: true
