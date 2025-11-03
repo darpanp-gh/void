@@ -57,6 +57,14 @@ body {
   gap: 30px;
 }
 
+.char-counter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: #444444;
+  letter-spacing: 0.05em;
+  margin-top: -20px;
+}
+
 .void-textarea-wrapper {
   position: relative;
   width: 100%;
