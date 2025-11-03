@@ -219,11 +219,14 @@ frontend:
     file: "/app/frontend/src/App.css"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "IBM Plex Mono monospace font throughout. True black bg (#000), dark grays (#222-#666) for text. Cyan accent (#00FFFF) only on Wall title. 1px subtle borders. Lowercase everything. Massive spacing. Terminal/mysterious aesthetic."
+      - working: true
+        agent: "main"
+        comment: "ENHANCED: Improved 'Thought Board' title with text-shadow glow effect, increased font size to 0.9rem with 0.25em letter spacing. Better spotlight with mix-blend-mode. Enhanced thought text styling with better line-height (1.7), improved font rendering, and proper text wrapping. Updated button text to lowercase 'return to booth'."
 
   - task: "Mobile & tablet responsive design"
     implemented: true
