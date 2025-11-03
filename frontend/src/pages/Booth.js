@@ -24,6 +24,13 @@ const Booth = () => {
       setConfession("");
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 3000);
+      
+      // Refocus textarea after submission
+      setTimeout(() => {
+        if (textareaRef.current) {
+          textareaRef.current.focus();
+        }
+      }, 100);
     } catch (error) {
       console.error("Error submitting confession:", error);
     } finally {
