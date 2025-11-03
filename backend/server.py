@@ -76,6 +76,31 @@ async def get_status_checks():
     
     return status_checks
 
+@api_router.post("/confessions", response_model=Confession)
+async def create_confession(input: ConfessionCreate):
+    confession_dict = input.model_dump()
+    confession_obj = Confession(**confession_dict)
+    
+    # Convert to dict and serialize datetime to ISO string for MongoDB
+    doc = confession_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    _ = await db.confessions.insert_one(doc)
+    return confession_obj
+
+@api_router.get("/confessions", response_model=List[Confession])
+async def get_confessions():
+    # Exclude MongoDB's _id field from the query results
+    # Sort by timestamp descending (newest first)
+    confessions = await db.confessions.find({}, {"_id": 0}).sort("timestamp", -1).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for confession in confessions:
+        if isinstance(confession['timestamp'], str):
+            confession['timestamp'] = datetime.fromisoformat(confession['timestamp'])
+    
+    return confessions
+
 # Include the router in the main app
 app.include_router(api_router)
 
