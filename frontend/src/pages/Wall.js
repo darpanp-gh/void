@@ -242,16 +242,19 @@ const Wall = () => {
     const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
     const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
     
-    // Calculate new position as percentage directly
-    const left = ((clientX - dragOffset.containerLeft - dragOffset.x) / dragOffset.containerWidth) * 100;
-    const top = ((clientY - dragOffset.containerTop - dragOffset.y) / dragOffset.containerHeight) * 100;
-    
-    // Update position directly via style (no React state during drag)
-    const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
-    if (draggedElement) {
-      draggedElement.style.left = `${Math.max(0, Math.min(90, left))}%`;
-      draggedElement.style.top = `${Math.max(0, Math.min(85, top))}%`;
-    }
+    // Use requestAnimationFrame for smooth 60fps updates
+    requestAnimationFrame(() => {
+      // Calculate new position as percentage directly
+      const left = ((clientX - dragOffset.containerLeft - dragOffset.x) / dragOffset.containerWidth) * 100;
+      const top = ((clientY - dragOffset.containerTop - dragOffset.y) / dragOffset.containerHeight) * 100;
+      
+      // Update position directly via style (no React state during drag)
+      const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
+      if (draggedElement) {
+        draggedElement.style.left = `${Math.max(0, Math.min(90, left))}%`;
+        draggedElement.style.top = `${Math.max(0, Math.min(85, top))}%`;
+      }
+    });
   };
 
   const handleDragEnd = (e) => {
