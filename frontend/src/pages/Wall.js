@@ -249,10 +249,11 @@ const Wall = () => {
       const top = ((clientY - dragOffset.containerTop - dragOffset.y) / dragOffset.containerHeight) * 100;
       
       // Update position directly via style (no React state during drag)
+      // Allow dragging closer to bottom (92%) and slightly less to right (85%)
       const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
       if (draggedElement) {
-        draggedElement.style.left = `${Math.max(0, Math.min(90, left))}%`;
-        draggedElement.style.top = `${Math.max(0, Math.min(85, top))}%`;
+        draggedElement.style.left = `${Math.max(0, Math.min(85, left))}%`;
+        draggedElement.style.top = `${Math.max(0, Math.min(92, top))}%`;
       }
     });
   };
