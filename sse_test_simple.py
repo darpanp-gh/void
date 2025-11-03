@@ -9,7 +9,7 @@ import time
 import threading
 import queue
 
-BACKEND_URL = "https://card-drag-fix.preview.emergentagent.com/api"
+BACKEND_URL = "https://thought-board-fix.preview.emergentagent.com/api"
 
 def test_sse_basic():
     """Basic SSE functionality test"""
