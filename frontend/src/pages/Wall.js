@@ -236,7 +236,6 @@ const Wall = () => {
               style={{
                 top: confession.position.top,
                 left: confession.position.left,
-                animationDelay: `${confession.delay}ms`,
               }}
             >
               {confession.text}
