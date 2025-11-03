@@ -15,7 +15,7 @@ import asyncio
 from urllib.parse import urljoin
 
 # Get backend URL from frontend .env
-BACKEND_URL = "https://anonymous-void.preview.emergentagent.com/api"
+BACKEND_URL = "https://thoughtboard-fix.preview.emergentagent.com/api"
 
 def test_post_confession():
     """Test POST /api/confessions endpoint"""

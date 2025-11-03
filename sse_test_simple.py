@@ -9,7 +9,7 @@ import time
 import threading
 import queue
 
-BACKEND_URL = "https://anonymous-void.preview.emergentagent.com/api"
+BACKEND_URL = "https://thoughtboard-fix.preview.emergentagent.com/api"
 
 def test_sse_basic():
     """Basic SSE functionality test"""
