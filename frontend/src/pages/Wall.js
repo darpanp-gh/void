@@ -178,7 +178,7 @@ const Wall = () => {
               return;
             }
             
-            console.log(`🆕 REAL-TIME: New confession received instantly!`);
+            console.log(`🆕 REAL-TIME: New thought card received instantly!`);
             
             setConfessions(prev => {
               const existingPositions = prev.map(c => c.position);
