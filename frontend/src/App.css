@@ -426,16 +426,20 @@ body {
     min-height: 35px;
     font-size: 0.75rem;
     line-height: 1.6;
-    padding: 3px 5px;
+    padding: 10px 14px;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Slightly stronger opacity for mobile cards */
+  .whisper-card {
+    opacity: 0.9 !important;
+    background: rgba(15, 15, 20, 0.85);
   }
 
   /* Adjust spotlight for mobile */
   .spotlight-wall {
     display: none;
-  }
-
-  .whisper {
-    opacity: 0.8 !important;
   }
 }
 
