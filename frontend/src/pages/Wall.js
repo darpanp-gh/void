@@ -167,11 +167,21 @@ const Wall = () => {
               const newConfession = {
                 ...confession,
                 position: finalPos,
-                delay: 0,
-                isNew: false,
+                isNew: true, // Mark as new for highlight effect
+                isInitial: false,
               };
               
               loadedIdsRef.current.add(confession.id);
+              
+              // Remove highlight after 3 seconds
+              setTimeout(() => {
+                setConfessions(current => 
+                  current.map(c => 
+                    c.id === confession.id ? { ...c, isNew: false } : c
+                  )
+                );
+              }, 3000);
+              
               return [...prev, newConfession];
             });
           }
