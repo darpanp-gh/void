@@ -188,9 +188,8 @@ const Wall = () => {
             const newConfession = {
               ...confession,
               position: finalPos,
-              startPosition: { top: "110vh", left: finalPos.left },
               delay: 0,
-              isNew: true,
+              isNew: false, // Use fade-in animation instead of drift
             };
             
             loadedIdsRef.current.add(confession.id);
