@@ -293,7 +293,6 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   animation: floatGentle 6s ease-in-out infinite;
   will-change: transform;
-  transform: translateZ(0); /* GPU acceleration */
   /* Only transition hover effects, NOT position or drag-related properties */
   transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   opacity: 0.7;
@@ -320,7 +319,7 @@ body {
   cursor: grabbing !important;
   z-index: 100 !important;
   animation: none !important; /* Remove floating animation while dragging */
-  transform: translateZ(0) !important; /* Reset transform to identity, keep GPU layer */
+  transform: translateY(0px) translateX(0px) translateZ(0) !important; /* Reset to origin - no jump when resuming */
   will-change: left, top; /* Optimize position changes */
   transition: none !important; /* NO transitions during drag */
   opacity: 1 !important;
@@ -332,16 +331,16 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Enhanced hover effect - card comes to life */
+/* Enhanced hover effect - card comes to life (only when NOT dragging) */
 .whisper-card:hover:not(.whisper-dragging) {
   opacity: 1;
   background: rgba(15, 15, 20, 0.95);
   border-color: rgba(0, 255, 255, 0.6);
-  transform: translateY(-4px) scale(1.02) translateZ(0);
   box-shadow: 
     0 8px 32px rgba(0, 0, 0, 0.6),
     0 0 40px rgba(0, 255, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  /* NO transform on hover to prevent conflicts with floating animation */
 }
 
 /* Fade in animation for initial load - only runs once */
