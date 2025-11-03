@@ -338,9 +338,9 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Fade in animation for initial load - doesn't interfere with floating */
+/* Fade in animation for initial load */
 .whisper-fade {
-  animation: whisperFadeIn 1s ease-out forwards, floatGentle 6s ease-in-out infinite 1s;
+  animation: whisperFadeIn 1s ease-out forwards;
 }
 
 @keyframes whisperFadeIn {
