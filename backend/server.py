@@ -119,6 +119,51 @@ async def get_confessions():
     
     return confessions
 
+@api_router.get("/confessions/stream")
+async def confession_stream():
+    """
+    Server-Sent Events (SSE) endpoint for real-time confession updates.
+    Clients connect to this endpoint and receive new confessions as they're posted.
+    """
+    async def event_generator():
+        # Create a queue for this client
+        queue = asyncio.Queue()
+        confession_queues.append(queue)
+        
+        try:
+            logger.info(f"New SSE client connected. Total clients: {len(confession_queues)}")
+            
+            # Send initial connection message
+            yield f"data: {json.dumps({'type': 'connected'})}\n\n"
+            
+            # Keep connection alive and send new confessions
+            while True:
+                # Wait for new confession or timeout for heartbeat
+                try:
+                    confession = await asyncio.wait_for(queue.get(), timeout=30.0)
+                    yield f"data: {json.dumps({'type': 'new_confession', 'confession': confession})}\n\n"
+                except asyncio.TimeoutError:
+                    # Send heartbeat to keep connection alive
+                    yield f": heartbeat\n\n"
+                    
+        except asyncio.CancelledError:
+            logger.info("SSE client disconnected")
+        finally:
+            # Remove this client's queue when disconnected
+            if queue in confession_queues:
+                confession_queues.remove(queue)
+            logger.info(f"SSE client removed. Remaining clients: {len(confession_queues)}")
+    
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no"
+        }
+    )
+
 # Include the router in the main app
 app.include_router(api_router)
 
