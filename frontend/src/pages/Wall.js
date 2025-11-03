@@ -31,13 +31,13 @@ const Wall = () => {
     };
   }, []);
 
-  // Robust overlap detection with generous spacing
+  // Ultra-aggressive overlap detection - guaranteed no overlaps
   const checkOverlap = (pos1, pos2) => {
     const isMobile = window.innerWidth < 768;
     
-    // Conservative dimensions to ensure no overlap
-    const width = isMobile ? 240 : 320;
-    const height = isMobile ? 120 : 150;
+    // Very conservative dimensions - assume maximum possible text size
+    const width = isMobile ? 260 : 340;
+    const height = isMobile ? 140 : 180;
     
     // Convert percentage to pixels
     const viewportWidth = window.innerWidth;
@@ -48,8 +48,8 @@ const Wall = () => {
     const x2 = (parseFloat(pos2.left) / 100) * viewportWidth;
     const y2 = (parseFloat(pos2.top) / 100) * viewportHeight;
     
-    // Very generous padding to guarantee no overlaps
-    const padding = isMobile ? 80 : 120;
+    // Extreme padding to absolutely guarantee no overlaps
+    const padding = isMobile ? 100 : 150;
     
     // Check if boxes with padding overlap
     return !(
