@@ -92,6 +92,18 @@ async def create_confession(input: ConfessionCreate):
     doc['timestamp'] = doc['timestamp'].isoformat()
     
     _ = await db.confessions.insert_one(doc)
+    
+    # Broadcast to all connected SSE clients
+    confession_json = confession_obj.model_dump(mode='json')
+    confession_json['timestamp'] = confession_obj.timestamp.isoformat()
+    
+    for queue in confession_queues:
+        try:
+            await queue.put(confession_json)
+        except Exception as e:
+            logger.error(f"Error broadcasting to client: {e}")
+    
+    logger.info(f"New confession created and broadcast to {len(confession_queues)} clients")
     return confession_obj
 
 @api_router.get("/confessions", response_model=List[Confession])
