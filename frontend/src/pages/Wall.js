@@ -31,20 +31,77 @@ const Wall = () => {
     };
   }, []);
 
-  // Get random position that doesn't overlap too much
-  const getRandomPosition = () => {
+  // Check if two positions overlap
+  const checkOverlap = (pos1, pos2, confessionWidth = 280, confessionHeight = 100) => {
     const isMobile = window.innerWidth < 768;
+    const width = isMobile ? 200 : confessionWidth;
+    const height = confessionHeight;
     
+    // Convert percentage to pixels
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    
+    const x1 = (parseFloat(pos1.left) / 100) * viewportWidth;
+    const y1 = (parseFloat(pos1.top) / 100) * viewportHeight;
+    const x2 = (parseFloat(pos2.left) / 100) * viewportWidth;
+    const y2 = (parseFloat(pos2.top) / 100) * viewportHeight;
+    
+    // Add padding around each confession
+    const padding = 40;
+    
+    return !(
+      x1 + width + padding < x2 ||
+      x2 + width + padding < x1 ||
+      y1 + height + padding < y2 ||
+      y2 + height + padding < y1
+    );
+  };
+
+  // Get random position that doesn't overlap with existing confessions
+  const getRandomPosition = (existingPositions = []) => {
+    const isMobile = window.innerWidth < 768;
+    let attempts = 0;
+    const maxAttempts = 50;
+    
+    while (attempts < maxAttempts) {
+      let position;
+      
+      if (isMobile) {
+        position = {
+          top: `${Math.random() * 70 + 10}%`,
+          left: `${Math.random() * 60 + 5}%`,
+        };
+      } else {
+        position = {
+          top: `${Math.random() * 70 + 15}%`,
+          left: `${Math.random() * 80 + 10}%`,
+        };
+      }
+      
+      // Check if this position overlaps with any existing positions
+      const hasOverlap = existingPositions.some(existingPos => 
+        checkOverlap(position, existingPos)
+      );
+      
+      if (!hasOverlap) {
+        return position;
+      }
+      
+      attempts++;
+    }
+    
+    // If we couldn't find a non-overlapping position, return a position anyway
+    // but in a less crowded area (higher up or further to edges)
     if (isMobile) {
       return {
-        top: `${Math.random() * 70 + 10}%`,
-        left: `${Math.random() * 60 + 5}%`,
+        top: `${Math.random() * 30 + 5}%`,
+        left: `${Math.random() * 80}%`,
       };
     }
     
     return {
-      top: `${Math.random() * 70 + 15}%`,
-      left: `${Math.random() * 80 + 10}%`,
+      top: `${Math.random() * 40 + 5}%`,
+      left: `${Math.random() * 90 + 5}%`,
     };
   };
 
