@@ -294,7 +294,8 @@ body {
   animation: floatGentle 6s ease-in-out infinite;
   will-change: transform;
   transform: translateZ(0); /* GPU acceleration */
-  transition: all 0.3s ease;
+  /* Only transition hover effects, NOT position or drag-related properties */
+  transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   opacity: 0.7;
 }
 
@@ -321,6 +322,7 @@ body {
   animation: none !important; /* Remove floating animation while dragging */
   transform: translateZ(0) !important; /* Reset transform to identity, keep GPU layer */
   will-change: left, top; /* Optimize position changes */
+  transition: none !important; /* NO transitions during drag */
   opacity: 1 !important;
   background: rgba(15, 15, 20, 0.95) !important;
   border-color: rgba(0, 255, 255, 0.5) !important;
