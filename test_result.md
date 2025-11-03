@@ -119,11 +119,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Created Confession and ConfessionCreate Pydantic models with id, text, and timestamp fields"
+      - working: true
+        agent: "main"
+        comment: "UPDATED: Added 200 character limit validation to prevent overly long texts that cause overlaps. Both Confession and ConfessionCreate models now enforce max_length=200 constraint."
 
   - task: "POST /api/confessions endpoint"
     implemented: true
