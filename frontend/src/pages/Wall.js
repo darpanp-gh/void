@@ -110,12 +110,19 @@ const Wall = () => {
     const fetchConfessions = async () => {
       try {
         const response = await axios.get(`${API}/confessions`);
-        const newConfessions = response.data.map((confession, index) => ({
-          ...confession,
-          position: getRandomPosition(),
-          delay: index * 150,
-          isNew: false,
-        }));
+        const positions = [];
+        
+        const newConfessions = response.data.map((confession, index) => {
+          const position = getRandomPosition(positions);
+          positions.push(position);
+          
+          return {
+            ...confession,
+            position,
+            delay: index * 150,
+            isNew: false,
+          };
+        });
         
         newConfessions.forEach(c => loadedIdsRef.current.add(c.id));
         setConfessions(newConfessions);
