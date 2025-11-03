@@ -358,9 +358,9 @@ body {
   }
 }
 
-/* New card highlight effect - ultra-smooth bright glow for 3 seconds */
+/* New card highlight effect - ultra-smooth bright glow (1 second - fast and snappy) */
 .whisper-new-highlight {
-  animation: newCardHighlight 3s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+  animation: newCardHighlight 1s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
   transition: none !important; /* Disable all transitions to prevent conflicts */
   will-change: opacity, transform, box-shadow; /* Optimize animation performance */
   border-color: rgba(0, 255, 255, 0.8) !important; /* Cyan border during highlight */
