@@ -248,7 +248,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "All features implemented and working"
+    - "Thought Board page - test for text overlaps and positioning"
+    - "Enhanced spotlight effect and text readability"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -258,3 +259,5 @@ agent_communication:
     message: "Initial implementation complete. All features working: backend API endpoints, frontend pages with spotlight effect, curvy design, proper fonts and colors. Tested submission flow end-to-end successfully."
   - agent: "main"
     message: "MAJOR REDESIGN COMPLETE - 'The Whispering Void': Ultra-minimal aesthetic with IBM Plex Mono font, tiny arrow submit button, scattered confessions like stars, cyan spotlight cursor reveals text, new confessions drift up from bottom in real-time (8s animation), polls every 4s, fully mobile responsive with spotlight disabled on touch devices. Revolutionary user experience."
+  - agent: "main"
+    message: "THOUGHT BOARD UPDATE: Renamed 'The Wall' to 'Thought Board'. Major improvements: (1) Enhanced overlap detection with larger padding (100px desktop, 60px mobile) to prevent any text overlaps. (2) Improved positioning algorithm with 150 attempts and better viewport constraints. (3) Enhanced spotlight effect (280px radius, smoother transition). (4) Consistent IBM Plex Mono font across all thoughts. (5) Better text rendering with improved line-height and wrapping. (6) Title gets cyan glow effect. (7) Updated all UI text. Ready for testing to verify no overlaps occur with multiple thoughts."
