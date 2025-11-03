@@ -12,12 +12,12 @@ const Booth = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const navigate = useNavigate();
 
-  // Spotlight effect
+  // Spotlight effect - more subtle
   useEffect(() => {
     const handleMouseMove = (e) => {
       const spotlight = document.querySelector(".spotlight");
       if (spotlight) {
-        spotlight.style.background = `radial-gradient(circle 400px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.15), transparent)`;
+        spotlight.style.background = `radial-gradient(circle 300px at ${e.clientX}px ${e.clientY}px, rgba(20, 20, 20, 0.3), transparent)`;
       }
     };
 
@@ -37,7 +37,6 @@ const Booth = () => {
       setTimeout(() => setShowSuccess(false), 3000);
     } catch (error) {
       console.error("Error submitting confession:", error);
-      alert("Failed to submit confession. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -48,32 +47,43 @@ const Booth = () => {
       <div className="spotlight"></div>
       <div className="content-wrapper">
         <div className="content-column">
-          <h1 className="main-title">The Confession Booth</h1>
+          <h1 className="main-title">Confess</h1>
           <p className="subtitle">
-            Your secret is safe. Your submission is 100% anonymous.
+            anonymous. permanent. irreversible.
           </p>
 
           <form onSubmit={handleSubmit} className="confession-form">
-            <textarea
-              value={confession}
-              onChange={(e) => setConfession(e.target.value)}
-              placeholder="Share your secret..."
-              className="confession-textarea"
-              rows="8"
-              disabled={isSubmitting}
-            />
-            <button
-              type="submit"
-              className="submit-button"
-              disabled={isSubmitting || !confession.trim()}
-            >
-              {isSubmitting ? "Sending..." : "Submit"}
-            </button>
+            <div className="textarea-wrapper">
+              <textarea
+                value={confession}
+                onChange={(e) => setConfession(e.target.value)}
+                placeholder="type here..."
+                className="confession-textarea"
+                disabled={isSubmitting}
+              />
+              <button
+                type="submit"
+                className="submit-button"
+                disabled={isSubmitting || !confession.trim()}
+                title="Submit"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
           </form>
 
           {showSuccess && (
             <div className="success-message">
-              Your confession has been released into the void.
+              released into the void
             </div>
           )}
 
@@ -81,7 +91,7 @@ const Booth = () => {
             onClick={() => navigate("/wall")}
             className="link-button"
           >
-            View The Wall →
+            view wall
           </button>
         </div>
       </div>

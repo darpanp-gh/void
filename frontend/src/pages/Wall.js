@@ -11,12 +11,12 @@ const Wall = () => {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  // Spotlight effect
+  // Spotlight effect - more subtle
   useEffect(() => {
     const handleMouseMove = (e) => {
       const spotlight = document.querySelector(".spotlight");
       if (spotlight) {
-        spotlight.style.background = `radial-gradient(circle 400px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.15), transparent)`;
+        spotlight.style.background = `radial-gradient(circle 300px at ${e.clientX}px ${e.clientY}px, rgba(20, 20, 20, 0.3), transparent)`;
       }
     };
 
@@ -51,14 +51,14 @@ const Wall = () => {
             onClick={() => navigate("/")}
             className="link-button"
           >
-            ← Back to Booth
+            return
           </button>
 
           <div className="confessions-container">
             {isLoading ? (
-              <p className="loading-text">Loading secrets...</p>
+              <p className="loading-text">loading...</p>
             ) : confessions.length === 0 ? (
-              <p className="empty-text">The void is empty. Be the first to confess.</p>
+              <p className="empty-text">nothing here yet</p>
             ) : (
               confessions.map((confession) => (
                 <div key={confession.id} className="confession-item">
