@@ -58,6 +58,7 @@ const Booth = () => {
             <textarea
               value={confession}
               onChange={handleChange}
+              onKeyDown={handleKeyDown}
               placeholder="Type your hot take, random thought, or unpopular opinion..."
               className="void-landing-textarea"
               disabled={isSubmitting}
