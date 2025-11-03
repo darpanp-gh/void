@@ -162,17 +162,20 @@ frontend:
         agent: "main"
         comment: "Minimal submission form with small textarea, arrow submit button in bottom-right corner, subtle borders, lowercase text, IBM Plex Mono font. Perfectly aligned and centered."
 
-  - task: "The Whispering Void - Dynamic Wall page"
+  - task: "Thought Board - Enhanced display page (renamed from Wall)"
     implemented: true
     working: true
     file: "/app/frontend/src/pages/Wall.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Revolutionary floating confession wall: confessions scattered randomly like stars, new confessions drift up from bottom with 8s animation, real-time polling every 4 seconds, spotlight cursor reveals text, mobile-friendly with disabled spotlight on touch devices."
+      - working: true
+        agent: "main"
+        comment: "UPDATED: Renamed to 'Thought Board'. Enhanced overlap detection with 100px padding (desktop) and 60px (mobile). Improved positioning algorithm with 150 max attempts and better grid fallback. Spotlight radius increased to 280px with smoother transition (0.08s). Font changed to IBM Plex Mono for consistency. Better text wrapping and rendering. Updated all UI text references."
 
   - task: "Cursor spotlight effect"
     implemented: true
