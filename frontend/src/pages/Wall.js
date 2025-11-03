@@ -31,11 +31,11 @@ const Wall = () => {
     };
   }, []);
 
-  // Check if two positions overlap
-  const checkOverlap = (pos1, pos2, confessionWidth = 280, confessionHeight = 100) => {
+  // Check if two positions overlap with improved detection
+  const checkOverlap = (pos1, pos2, confessionWidth = 280, confessionHeight = 120) => {
     const isMobile = window.innerWidth < 768;
-    const width = isMobile ? 200 : confessionWidth;
-    const height = confessionHeight;
+    const width = isMobile ? 220 : confessionWidth;
+    const height = isMobile ? 100 : confessionHeight;
     
     // Convert percentage to pixels
     const viewportWidth = window.innerWidth;
@@ -46,8 +46,8 @@ const Wall = () => {
     const x2 = (parseFloat(pos2.left) / 100) * viewportWidth;
     const y2 = (parseFloat(pos2.top) / 100) * viewportHeight;
     
-    // Add padding around each confession
-    const padding = 40;
+    // Increased padding for better spacing
+    const padding = isMobile ? 50 : 80;
     
     return !(
       x1 + width + padding < x2 ||
