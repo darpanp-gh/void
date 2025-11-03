@@ -106,8 +106,8 @@ const Wall = () => {
           return {
             ...confession,
             position,
-            delay: 0, // No delay - all appear at once
             isNew: false,
+            isInitial: true, // Mark initial load cards
           };
         });
         
