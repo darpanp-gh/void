@@ -37,6 +37,17 @@ const Booth = () => {
     }
   };
 
+  const handleKeyDown = (e) => {
+    // Submit on Enter (without Shift)
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (confession.trim() && confession.length <= MAX_CHARS && !isSubmitting) {
+        handleSubmit(e);
+      }
+    }
+    // Allow Shift+Enter for new lines (default behavior)
+  };
+
   return (
     <div className="void-landing">
       <div className="void-landing-content">
