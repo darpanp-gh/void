@@ -216,6 +216,61 @@ const Wall = () => {
     };
   }, [isLoading]);
 
+  // Drag handlers for card repositioning
+  const handleMouseDown = (e, confessionId) => {
+    e.preventDefault();
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    
+    setDraggedCard(confessionId);
+    setDragOffset({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
+  const handleMouseMove = (e) => {
+    if (draggedCard && containerRef.current) {
+      const containerRect = containerRef.current.getBoundingClientRect();
+      
+      // Calculate new position as percentage
+      const left = ((e.clientX - containerRect.left - dragOffset.x) / containerRect.width) * 100;
+      const top = ((e.clientY - containerRect.top - dragOffset.y) / containerRect.height) * 100;
+      
+      // Update position in state
+      setConfessions(prev =>
+        prev.map(c =>
+          c.id === draggedCard
+            ? {
+                ...c,
+                position: {
+                  left: `${Math.max(0, Math.min(85, left))}%`,
+                  top: `${Math.max(0, Math.min(90, top))}%`
+                }
+              }
+            : c
+        )
+      );
+    }
+  };
+
+  const handleMouseUp = () => {
+    setDraggedCard(null);
+  };
+
+  // Add global mouse handlers for dragging
+  useEffect(() => {
+    if (draggedCard) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      
+      return () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [draggedCard, dragOffset]);
+
   return (
     <div className="void-container">
       <div className="spotlight-wall"></div>
