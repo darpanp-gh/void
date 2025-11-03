@@ -60,7 +60,7 @@ const Wall = () => {
     );
   };
 
-  // Ultra-safe positioning - prevents any possibility of overlap
+  // Ultra-safe positioning - ensures all text visible in viewport
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
@@ -70,16 +70,16 @@ const Wall = () => {
       let position;
       
       if (isMobile) {
-        // Mobile: very constrained to ensure visibility
+        // Mobile: constrained to ensure visibility - tighter bounds
         position = {
-          top: `${Math.random() * 40 + 25}%`,
-          left: `${Math.random() * 30 + 25}%`,
+          top: `${Math.random() * 50 + 15}%`,  // 15-65%
+          left: `${Math.random() * 40 + 10}%`, // 10-50%
         };
       } else {
-        // Desktop: spread across viewport with large margins
+        // Desktop: visible area only - stay well within viewport
         position = {
-          top: `${Math.random() * 45 + 22}%`,
-          left: `${Math.random() * 50 + 20}%`,
+          top: `${Math.random() * 55 + 15}%`,  // 15-70%
+          left: `${Math.random() * 60 + 10}%`, // 10-70%
         };
       }
       
@@ -95,22 +95,13 @@ const Wall = () => {
       attempts++;
     }
     
-    // Ultra-safe grid fallback with massive spacing
+    // Vertical stacking fallback - ensures all text is visible
     const gridIndex = existingPositions.length;
-    const cols = isMobile ? 1 : 2;
-    const rows = Math.floor(gridIndex / cols);
-    const col = gridIndex % cols;
-    
-    if (isMobile) {
-      return {
-        top: `${28 + (rows * 40)}%`,
-        left: `35%`,
-      };
-    }
+    const verticalSpacing = isMobile ? 35 : 25;
     
     return {
-      top: `${28 + (rows * 30)}%`,
-      left: `${25 + (col * 40)}%`,
+      top: `${15 + (gridIndex * verticalSpacing)}%`,
+      left: isMobile ? `15%` : `20%`,
     };
   };
 
