@@ -216,11 +216,14 @@ frontend:
     file: "/app/frontend/src/pages/Wall.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Polls backend every 4 seconds for new confessions. Tracks loaded IDs to detect new entries. New confessions start at bottom (110vh) and drift up to random position over 8 seconds. Creates live, breathing wall effect."
+      - working: true
+        agent: "main"
+        comment: "ENHANCED: Reduced polling interval to 2 seconds for more real-time updates. New thoughts instantly appear when submitted and fade into free positions only. Console logging added to track real-time positioning. Improved drift animation smoothness."
 
   - task: "Ultra-minimal dark styling"
     implemented: true
