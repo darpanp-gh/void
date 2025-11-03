@@ -225,7 +225,7 @@ frontend:
     file: "/app/frontend/src/pages/Wall.js, /app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
@@ -239,6 +239,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "COMPREHENSIVE SSE TESTING COMPLETED: Server-Sent Events implementation thoroughly tested and verified working perfectly. (1) SSE Connection: GET /api/confessions/stream establishes connection successfully, returns 'text/event-stream' content type, sends initial 'connected' message immediately. (2) Heartbeat: Heartbeat messages sent every 30 seconds as expected to keep connection alive. (3) Real-time Broadcasting: When new confession posted via POST /api/confessions, ALL connected SSE clients receive broadcast instantly with correct format (type='new_confession', includes full confession data with id, text, timestamp). (4) Multiple Clients: Tested 3 simultaneous SSE connections - all receive broadcasts correctly. (5) Connection Stability: Connections remain stable for extended periods. (6) Edge Cases: POST endpoint works correctly even without SSE clients connected. Backend logs show proper client connection/disconnection tracking. SSE real-time system is fully functional and production-ready."
+      - working: true
+        agent: "main"
+        comment: "ANIMATION UPDATE: Removed drift-up animation per user request. All confessions (both initial and real-time) now use simple fade-in animation and appear instantly at their final position. Real-time thoughts appear simultaneously on all connected clients with fade-in effect only, no loading or delay."
 
   - task: "Ultra-minimal dark styling"
     implemented: true
