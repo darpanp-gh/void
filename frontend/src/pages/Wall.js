@@ -49,7 +49,7 @@ const Wall = () => {
     );
   };
 
-  // Truly random positioning across entire viewport
+  // Truly random positioning across entire viewport (avoiding header at top and badge at bottom-right)
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
@@ -59,16 +59,16 @@ const Wall = () => {
       let position;
       
       if (isMobile) {
-        // Mobile: more random, full viewport usage
+        // Mobile: more random, avoiding header at top
         position = {
-          top: `${Math.random() * 70 + 5}%`,   // 5-75% - much more range
-          left: `${Math.random() * 65 + 5}%`,  // 5-70% - wider spread
+          top: `${Math.random() * 73 + 12}%`,  // 12-85% - avoid header and allow bottom
+          left: `${Math.random() * 60 + 5}%`,  // 5-65% - avoid right edge and badge
         };
       } else {
-        // Desktop: truly random across full viewport
+        // Desktop: truly random, avoiding header at top and badge at bottom-right
         position = {
-          top: `${Math.random() * 75 + 5}%`,   // 5-80%
-          left: `${Math.random() * 85 + 5}%`,  // 5-90%
+          top: `${Math.random() * 73 + 12}%`,  // 12-85% - avoid header at top
+          left: `${Math.random() * 80 + 5}%`,  // 5-85% - avoid badge at bottom-right
         };
       }
       
@@ -84,10 +84,10 @@ const Wall = () => {
       attempts++;
     }
     
-    // Random fallback - still scatter them, not in grid
+    // Random fallback - still scatter them, not in grid (avoid header)
     const randomOffset = Math.random() * 20;
     return {
-      top: `${Math.random() * 60 + 10 + randomOffset}%`,
+      top: `${Math.random() * 60 + 15 + randomOffset}%`,  // Start at 15% to avoid header
       left: `${Math.random() * 70 + 5 + randomOffset}%`,
     };
   };
