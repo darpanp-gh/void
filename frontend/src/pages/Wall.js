@@ -142,63 +142,73 @@ const Wall = () => {
     if (isLoading) return;
 
     console.log("🔌 Connecting to real-time SSE stream...");
-    const eventSource = new EventSource(`${API}/confessions/stream`);
+    let eventSource = null;
     
-    eventSource.onopen = () => {
-      console.log("✅ SSE connection established - real-time updates active!");
-    };
+    try {
+      eventSource = new EventSource(`${API}/confessions/stream`);
+      
+      eventSource.onopen = () => {
+        console.log("✅ SSE connection established - real-time updates active!");
+      };
 
-    eventSource.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        
-        if (data.type === "connected") {
-          console.log("🎯 SSE handshake complete");
-          return;
-        }
-        
-        if (data.type === "new_confession" && data.confession) {
-          const confession = data.confession;
+      eventSource.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
           
-          // Check if we already have this confession
-          if (loadedIdsRef.current.has(confession.id)) {
+          if (data.type === "connected") {
+            console.log("🎯 SSE handshake complete");
             return;
           }
           
-          console.log(`🆕 Real-time confession received: "${confession.text.substring(0, 30)}..."`);
-          
-          setConfessions(prev => {
-            const existingPositions = prev.map(c => c.position);
-            console.log(`Current board has ${existingPositions.length} thoughts`);
+          if (data.type === "new_confession" && data.confession) {
+            const confession = data.confession;
             
-            const finalPos = getRandomPosition(existingPositions);
-            console.log(`✓ New thought positioned at SAFE location:`, finalPos);
+            // Check if we already have this confession
+            if (loadedIdsRef.current.has(confession.id)) {
+              console.log("⏭️ Skipping duplicate confession");
+              return;
+            }
             
-            const newConfession = {
-              ...confession,
-              position: finalPos,
-              delay: 0,
-              isNew: false, // Use fade-in animation instead of drift
-            };
+            console.log(`🆕 REAL-TIME: New confession received instantly!`);
             
-            loadedIdsRef.current.add(confession.id);
-            console.log(`✅ New thought added with NO overlap - instant real-time update!`);
-            return [...prev, newConfession];
-          });
+            setConfessions(prev => {
+              const existingPositions = prev.map(c => c.position);
+              
+              const finalPos = getRandomPosition(existingPositions);
+              console.log(`✓ Positioned at:`, finalPos);
+              
+              const newConfession = {
+                ...confession,
+                position: finalPos,
+                delay: 0,
+                isNew: false,
+              };
+              
+              loadedIdsRef.current.add(confession.id);
+              return [...prev, newConfession];
+            });
+          }
+        } catch (error) {
+          console.error("Error processing SSE message:", error);
         }
-      } catch (error) {
-        console.error("Error processing SSE message:", error);
-      }
-    };
+      };
 
-    eventSource.onerror = (error) => {
-      console.error("❌ SSE connection error:", error);
-      eventSource.close();
-    };
+      eventSource.onerror = (error) => {
+        console.error("❌ SSE connection error, will reconnect...", error);
+        if (eventSource) {
+          eventSource.close();
+        }
+      };
+      
+    } catch (error) {
+      console.error("❌ Failed to create SSE connection:", error);
+    }
 
     return () => {
-      console.log("🔌 Closing SSE connection");
-      eventSource.close();
+      if (eventSource) {
+        console.log("🔌 Closing SSE connection");
+        eventSource.close();
+      }
     };
   }, [isLoading]);
 
