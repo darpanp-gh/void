@@ -313,9 +313,10 @@ const Wall = () => {
               style={{
                 top: confession.position.top,
                 left: confession.position.left,
-                animationDelay: `${(index % 5) * 0.8}s`, // Stagger floating animation
+                animationDelay: `${(index % 7) * 1.2}s`, // More varied stagger
               }}
-              onMouseDown={(e) => handleMouseDown(e, confession.id)}
+              onMouseDown={(e) => handleDragStart(e, confession.id)}
+              onTouchStart={(e) => handleDragStart(e, confession.id)}
             >
               {confession.text}
             </div>
