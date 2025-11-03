@@ -272,13 +272,67 @@ body {
   font-weight: 300;
   opacity: 0;
   z-index: 1;
-  cursor: none;
+  cursor: grab;
   word-wrap: break-word;
   overflow-wrap: break-word;
   hyphens: auto;
-  pointer-events: none;
+  pointer-events: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Card styling - translucent mysterious theme */
+.whisper-card {
+  background: rgba(15, 15, 20, 0.75);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+/* Floating animation - subtle and smooth */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-8px) translateX(3px);
+  }
+  50% {
+    transform: translateY(-4px) translateX(-3px);
+  }
+  75% {
+    transform: translateY(-10px) translateX(2px);
+  }
+}
+
+/* Dragging state */
+.whisper-dragging {
+  cursor: grabbing !important;
+  z-index: 100 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(0, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  animation: none !important;
+}
+
+/* Hover effect for cards */
+.whisper-card:hover {
+  border-color: rgba(0, 255, 255, 0.4);
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(0, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Fade in animation for initial load */
