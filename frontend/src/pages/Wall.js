@@ -269,15 +269,15 @@ const Wall = () => {
     const left = ((clientX - dragOffset.containerLeft - dragOffset.x) / dragOffset.containerWidth) * 100;
     const top = ((clientY - dragOffset.containerTop - dragOffset.y) / dragOffset.containerHeight) * 100;
     
-    // Update React state with final position
+    // Update React state with final position (allow near bottom, avoid right edge)
     setConfessions(prev =>
       prev.map(c =>
         c.id === draggedCard
           ? {
               ...c,
               position: {
-                left: `${Math.max(0, Math.min(90, left))}%`,
-                top: `${Math.max(0, Math.min(85, top))}%`
+                left: `${Math.max(0, Math.min(85, left))}%`,
+                top: `${Math.max(0, Math.min(92, top))}%`
               }
             }
           : c
