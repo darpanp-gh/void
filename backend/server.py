@@ -41,7 +41,7 @@ class Confession(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    text: str = Field(..., max_length=200)  # Limit to 200 characters
+    text: str  # No max_length constraint on response model
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class ConfessionCreate(BaseModel):
