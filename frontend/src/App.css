@@ -1,5 +1,5 @@
 /* Import minimalist fonts */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400&display=swap');
 
 * {
   margin: 0;
@@ -17,181 +17,122 @@ body {
   overflow-x: hidden;
 }
 
-/* Page Container */
-.page-container {
-  position: relative;
+/* ============================================ */
+/* THE VOID - Landing Page */
+/* ============================================ */
+
+.void-landing {
+  width: 100vw;
   min-height: 100vh;
   background-color: #000000;
-  overflow: hidden;
-}
-
-/* Spotlight Effect - More subtle */
-.spotlight {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  transition: background 0.15s ease-out;
-}
-
-/* Content Wrapper */
-.content-wrapper {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+  padding: 60px 20px;
 }
 
-/* Content Column - Centered */
-.content-column {
-  max-width: 480px;
+.void-landing-content {
+  max-width: 600px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 80px;
 }
 
-/* Typography */
-.main-title {
+.void-landing-title {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 1rem;
   font-weight: 400;
   color: #444444;
-  margin-bottom: 60px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.subtitle {
+.void-landing-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.void-landing-textarea {
+  width: 100%;
+  min-height: 200px;
+  background-color: #111111;
+  border: none;
+  border-radius: 0;
+  padding: 30px;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 300;
-  color: #333333;
-  margin-bottom: 80px;
-  letter-spacing: 0.1em;
+  font-size: 0.95rem;
   line-height: 1.8;
-}
-
-/* Form */
-.confession-form {
-  width: 100%;
-  position: relative;
-  margin-bottom: 60px;
-}
-
-.textarea-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.confession-textarea {
-  width: 100%;
-  height: 120px;
-  background-color: transparent;
-  border: 1px solid #1a1a1a;
-  border-radius: 4px;
-  padding: 20px;
-  padding-right: 60px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.875rem;
-  color: #888888;
-  resize: none;
+  color: #EAEAEA;
+  resize: vertical;
   outline: none;
   transition: all 0.3s ease;
 }
 
-.confession-textarea::placeholder {
-  color: #222222;
-  font-size: 0.875rem;
+.void-landing-textarea::placeholder {
+  color: #555555;
+  font-size: 0.9rem;
 }
 
-.confession-textarea:focus {
-  border-color: #333333;
-  color: #aaaaaa;
+.void-landing-textarea:focus {
+  border: 1px solid #00FFFF;
+  box-shadow: 0 0 15px #00FFFF;
 }
 
-.confession-textarea:disabled {
+.void-landing-textarea:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Arrow Submit Button */
-.submit-button {
-  position: absolute;
-  bottom: 16px;
-  right: 16px;
+.void-landing-button {
   background: transparent;
-  border: 1px solid #1a1a1a;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid #EAEAEA;
+  color: #EAEAEA;
+  padding: 16px 48px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 400;
   cursor: pointer;
   transition: all 0.3s ease;
-  padding: 0;
+  letter-spacing: 0.1em;
 }
 
-.submit-button:hover:not(:disabled) {
-  border-color: #444444;
-  background-color: #0a0a0a;
+.void-landing-button:hover:not(:disabled) {
+  background-color: #00FFFF;
+  border-color: #00FFFF;
+  color: #000000;
 }
 
-.submit-button:disabled {
+.void-landing-button:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
 
-.submit-button svg {
-  width: 16px;
-  height: 16px;
-  stroke: #444444;
-  transition: stroke 0.3s ease;
-}
-
-.submit-button:hover:not(:disabled) svg {
-  stroke: #666666;
-}
-
-.link-button {
-  background: none;
-  border: none;
-  color: #333333;
+.void-landing-success {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.75rem;
-  cursor: pointer;
-  padding: 8px 0;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.link-button:hover {
-  color: #555555;
-}
-
-/* Success Message */
-.success-message {
-  background-color: transparent;
-  border: 1px solid #1a1a1a;
-  border-radius: 4px;
-  padding: 12px 20px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.75rem;
-  color: #444444;
-  text-align: center;
-  margin-bottom: 20px;
-  animation: fadeIn 0.5s ease;
+  font-size: 0.85rem;
+  color: #00FFFF;
   letter-spacing: 0.05em;
+  animation: fadeIn 0.5s ease;
+}
+
+.void-landing-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #AAAAAA;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+}
+
+.void-landing-link:hover {
+  color: #00FFFF;
 }
 
 @keyframes fadeIn {
@@ -340,20 +281,30 @@ body {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
-  .main-title {
+  .void-landing-content {
+    gap: 60px;
+  }
+
+  .void-landing-title {
     font-size: 0.875rem;
   }
 
-  .subtitle {
-    font-size: 0.7rem;
+  .void-landing-textarea {
+    min-height: 160px;
+    padding: 24px;
+    font-size: 0.85rem;
   }
 
-  .content-wrapper {
-    padding: 40px 20px;
+  .void-landing-textarea::placeholder {
+    font-size: 0.8rem;
   }
 
-  .confession-textarea {
-    height: 100px;
+  .void-landing-button {
+    padding: 14px 36px;
+    font-size: 0.85rem;
+  }
+
+  .void-landing-link {
     font-size: 0.8rem;
   }
 
@@ -377,11 +328,11 @@ body {
 
   /* Adjust spotlight for mobile */
   .spotlight-wall {
-    display: none; /* Hide spotlight on mobile for better readability */
+    display: none;
   }
 
   .whisper {
-    opacity: 0.8 !important; /* Make text more visible on mobile */
+    opacity: 0.8 !important;
   }
 }
 
@@ -400,8 +351,8 @@ body {
   }
   
   .void-link,
-  .link-button,
-  .submit-button {
+  .void-landing-link,
+  .void-landing-button {
     cursor: pointer !important;
   }
 }
