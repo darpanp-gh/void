@@ -431,14 +431,20 @@ body {
     font-size: 0.75rem;
     line-height: 1.6;
     padding: 10px 14px;
-    cursor: default;
-    pointer-events: none;
+    cursor: grab; /* Enable grab cursor on mobile */
+    pointer-events: auto; /* Enable dragging on mobile */
+    touch-action: none; /* Prevent default touch actions */
   }
 
-  /* Slightly stronger opacity for mobile cards */
+  /* Mobile cards - draggable with good visibility */
   .whisper-card {
-    opacity: 0.9 !important;
+    opacity: 0.95 !important;
     background: rgba(15, 15, 20, 0.85);
+  }
+  
+  /* Mobile dragging state */
+  .whisper-dragging {
+    cursor: grabbing !important;
   }
 
   /* Adjust spotlight for mobile */
