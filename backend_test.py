@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Backend API Testing for The Void - Confession/Thought Board
-Tests the confession endpoints thoroughly as requested.
+Tests the confession endpoints and SSE real-time functionality thoroughly as requested.
 """
 
 import requests
@@ -9,6 +9,10 @@ import json
 import time
 from datetime import datetime
 import sys
+import threading
+import queue
+import asyncio
+from urllib.parse import urljoin
 
 # Get backend URL from frontend .env
 BACKEND_URL = "https://anonymous-void.preview.emergentagent.com/api"
