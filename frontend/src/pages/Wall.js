@@ -202,7 +202,7 @@ const Wall = () => {
       <div className="void-header">
         <h1 className="void-title">thought board</h1>
         <button onClick={() => navigate("/")} className="void-link">
-          return to booth
+          return
         </button>
       </div>
 
