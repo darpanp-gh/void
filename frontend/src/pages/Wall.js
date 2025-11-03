@@ -35,13 +35,13 @@ const Wall = () => {
     };
   }, [draggedCard]);
 
-  // Enhanced overlap detection for better card spacing
+  // Minimal overlap detection with tighter spacing
   const checkOverlap = (pos1, pos2) => {
     const isMobile = window.innerWidth < 768;
     
-    // Card dimensions with padding for proper spacing
-    const width = isMobile ? 240 : 320;
-    const height = isMobile ? 120 : 160;
+    // Smaller dimensions for tighter packing
+    const width = isMobile ? 200 : 280;
+    const height = isMobile ? 80 : 100;
     
     // Convert percentage to pixels
     const viewportWidth = window.innerWidth;
@@ -52,8 +52,8 @@ const Wall = () => {
     const x2 = (parseFloat(pos2.left) / 100) * viewportWidth;
     const y2 = (parseFloat(pos2.top) / 100) * viewportHeight;
     
-    // Good spacing between cards
-    const padding = isMobile ? 80 : 100;
+    // Minimal padding for closer cards
+    const padding = isMobile ? 30 : 40;
     
     // Check if boxes with padding overlap
     return !(
@@ -64,26 +64,26 @@ const Wall = () => {
     );
   };
 
-  // Improved positioning with better distribution
+  // Truly random positioning across entire viewport
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
-    const maxAttempts = 200;
+    const maxAttempts = 150;
     
     while (attempts < maxAttempts) {
       let position;
       
       if (isMobile) {
-        // Mobile: constrained to ensure visibility
+        // Mobile: more random, full viewport usage
         position = {
-          top: `${Math.random() * 55 + 10}%`,  // 10-65%
-          left: `${Math.random() * 45 + 5}%`,  // 5-50%
+          top: `${Math.random() * 70 + 5}%`,   // 5-75% - much more range
+          left: `${Math.random() * 65 + 5}%`,  // 5-70% - wider spread
         };
       } else {
-        // Desktop: well-distributed across viewport
+        // Desktop: truly random across full viewport
         position = {
-          top: `${Math.random() * 60 + 10}%`,  // 10-70%
-          left: `${Math.random() * 70 + 5}%`,  // 5-75%
+          top: `${Math.random() * 75 + 5}%`,   // 5-80%
+          left: `${Math.random() * 85 + 5}%`,  // 5-90%
         };
       }
       
@@ -99,18 +99,11 @@ const Wall = () => {
       attempts++;
     }
     
-    // Grid fallback for better distribution when board is crowded
-    const gridIndex = existingPositions.length;
-    const columns = isMobile ? 1 : 3;
-    const col = gridIndex % columns;
-    const row = Math.floor(gridIndex / columns);
-    
-    const colSpacing = isMobile ? 15 : 25;
-    const rowSpacing = isMobile ? 30 : 22;
-    
+    // Random fallback - still scatter them, not in grid
+    const randomOffset = Math.random() * 20;
     return {
-      top: `${10 + (row * rowSpacing)}%`,
-      left: `${10 + (col * colSpacing)}%`,
+      top: `${Math.random() * 60 + 10 + randomOffset}%`,
+      left: `${Math.random() * 70 + 5 + randomOffset}%`,
     };
   };
 
