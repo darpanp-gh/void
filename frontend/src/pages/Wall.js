@@ -18,20 +18,22 @@ const Wall = () => {
   // Enhanced spotlight effect - smoother cursor following with better text revelation
   useEffect(() => {
     const handleMouseMove = (e) => {
-      const spotlight = document.querySelector(".spotlight-wall");
-      if (spotlight) {
-        spotlight.style.background = `radial-gradient(circle 280px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.35), transparent 75%)`;
+      // Update spotlight only if not dragging
+      if (!draggedCard) {
+        const spotlight = document.querySelector(".spotlight-wall");
+        if (spotlight) {
+          spotlight.style.background = `radial-gradient(circle 280px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.35), transparent 75%)`;
+        }
       }
     };
 
     document.addEventListener("mousemove", handleMouseMove);
-    document.body.style.cursor = "none";
+    // Don't hide cursor - we need it for dragging
     
     return () => {
       document.removeEventListener("mousemove", handleMouseMove);
-      document.body.style.cursor = "auto";
     };
-  }, []);
+  }, [draggedCard]);
 
   // Ultra-aggressive overlap detection - guaranteed no overlaps
   const checkOverlap = (pos1, pos2) => {
