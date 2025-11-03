@@ -32,24 +32,35 @@ const Booth = () => {
   return (
     <div className="void-landing">
       <div className="void-landing-content">
-        <h1 className="void-landing-title">The Void</h1>
+        <h1 className="void-landing-title">THE VOID</h1>
 
         <form onSubmit={handleSubmit} className="void-landing-form">
-          <textarea
-            value={confession}
-            onChange={(e) => setConfession(e.target.value)}
-            placeholder="Type your hot take, random thought, or unpopular opinion..."
-            className="void-landing-textarea"
-            disabled={isSubmitting}
-          />
-          
-          <button
-            type="submit"
-            className="void-landing-button"
-            disabled={isSubmitting || !confession.trim()}
-          >
-            {isSubmitting ? "Releasing..." : "Release >"}
-          </button>
+          <div className="void-textarea-wrapper">
+            <textarea
+              value={confession}
+              onChange={(e) => setConfession(e.target.value)}
+              placeholder="Type your hot take, random thought, or unpopular opinion..."
+              className="void-landing-textarea"
+              disabled={isSubmitting}
+            />
+            <button
+              type="submit"
+              className="void-arrow-button"
+              disabled={isSubmitting || !confession.trim()}
+              title="Release"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
         </form>
 
         {showSuccess && (
@@ -62,7 +73,7 @@ const Booth = () => {
           onClick={() => navigate("/wall")}
           className="void-landing-link"
         >
-          See The Echoes
+          Thought Board
         </a>
       </div>
     </div>

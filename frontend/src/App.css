@@ -1,5 +1,5 @@
-/* Import minimalist fonts */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400&display=swap');
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -32,7 +32,7 @@ body {
 }
 
 .void-landing-content {
-  max-width: 600px;
+  max-width: 560px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -41,11 +41,11 @@ body {
 }
 
 .void-landing-title {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 1rem;
-  font-weight: 400;
-  color: #444444;
-  letter-spacing: 0.2em;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #666666;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
@@ -54,33 +54,40 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
+  gap: 30px;
+}
+
+.void-textarea-wrapper {
+  position: relative;
+  width: 100%;
 }
 
 .void-landing-textarea {
   width: 100%;
-  min-height: 200px;
-  background-color: #111111;
-  border: none;
-  border-radius: 0;
-  padding: 30px;
+  height: 140px;
+  background-color: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  padding: 24px;
+  padding-right: 70px;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #EAEAEA;
-  resize: vertical;
+  resize: none;
   outline: none;
   transition: all 0.3s ease;
 }
 
 .void-landing-textarea::placeholder {
-  color: #555555;
-  font-size: 0.9rem;
+  color: #444444;
+  font-size: 0.85rem;
 }
 
 .void-landing-textarea:focus {
   border: 1px solid #00FFFF;
-  box-shadow: 0 0 15px #00FFFF;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+  background-color: #0d0d0d;
 }
 
 .void-landing-textarea:disabled {
@@ -88,28 +95,43 @@ body {
   cursor: not-allowed;
 }
 
-.void-landing-button {
+/* Arrow button in bottom-right corner */
+.void-arrow-button {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
   background: transparent;
-  border: 1px solid #EAEAEA;
-  color: #EAEAEA;
-  padding: 16px 48px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.95rem;
-  font-weight: 400;
+  border: 1px solid #2a2a2a;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  letter-spacing: 0.1em;
+  padding: 0;
 }
 
-.void-landing-button:hover:not(:disabled) {
-  background-color: #00FFFF;
+.void-arrow-button:hover:not(:disabled) {
   border-color: #00FFFF;
-  color: #000000;
+  background-color: rgba(0, 255, 255, 0.1);
 }
 
-.void-landing-button:disabled {
-  opacity: 0.3;
+.void-arrow-button:disabled {
+  opacity: 0.2;
   cursor: not-allowed;
+}
+
+.void-arrow-button svg {
+  width: 18px;
+  height: 18px;
+  stroke: #666666;
+  transition: stroke 0.3s ease;
+}
+
+.void-arrow-button:hover:not(:disabled) svg {
+  stroke: #00FFFF;
 }
 
 .void-landing-success {
@@ -124,7 +146,7 @@ body {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.9rem;
   font-weight: 400;
-  color: #AAAAAA;
+  color: #888888;
   cursor: pointer;
   transition: color 0.3s ease;
   text-decoration: none;
@@ -286,22 +308,32 @@ body {
   }
 
   .void-landing-title {
-    font-size: 0.875rem;
+    font-size: 1.8rem;
   }
 
   .void-landing-textarea {
-    min-height: 160px;
-    padding: 24px;
+    height: 120px;
+    padding: 20px;
+    padding-right: 65px;
     font-size: 0.85rem;
+    border-radius: 14px;
   }
 
   .void-landing-textarea::placeholder {
     font-size: 0.8rem;
   }
 
-  .void-landing-button {
-    padding: 14px 36px;
-    font-size: 0.85rem;
+  .void-arrow-button {
+    width: 36px;
+    height: 36px;
+    bottom: 14px;
+    right: 14px;
+    border-radius: 10px;
+  }
+
+  .void-arrow-button svg {
+    width: 16px;
+    height: 16px;
   }
 
   .void-landing-link {
@@ -352,7 +384,7 @@ body {
   
   .void-link,
   .void-landing-link,
-  .void-landing-button {
+  .void-arrow-button {
     cursor: pointer !important;
   }
 }
