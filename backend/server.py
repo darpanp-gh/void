@@ -28,6 +28,9 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Queue for broadcasting new confessions to SSE clients
+confession_queues: List[asyncio.Queue] = []
+
 
 # Define Models
 class StatusCheck(BaseModel):
