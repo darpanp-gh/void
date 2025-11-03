@@ -151,6 +151,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Endpoint retrieves all confessions sorted by timestamp (newest first). Working correctly."
+      - working: true
+        agent: "testing"
+        comment: "COMPREHENSIVE BACKEND TESTING COMPLETED: GET /api/confessions endpoint thoroughly tested and verified: (1) Returns proper JSON array of all confessions. (2) Correct response structure with required fields (id, text, timestamp). (3) Timestamp sorting verified - newest confessions appear first. (4) Handles empty database gracefully. (5) All timestamps properly formatted as ISO strings. (6) Response includes all created confessions with exact text matching. Backend logs show no errors. Endpoint working perfectly."
 
 frontend:
   - task: "Ultra-minimal Booth page"
