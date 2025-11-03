@@ -5,18 +5,9 @@ require("dotenv").config();
 // Environment variable overrides
 const config = {
   disableHotReload: process.env.DISABLE_HOT_RELOAD === "true",
-  enableVisualEdits: process.env.REACT_APP_ENABLE_VISUAL_EDITS === "true",
+  // Removed: enableVisualEdits
   enableHealthCheck: process.env.ENABLE_HEALTH_CHECK === "true",
 };
-
-// Conditionally load visual editing modules only if enabled
-let babelMetadataPlugin;
-let setupDevServer;
-
-if (config.enableVisualEdits) {
-  babelMetadataPlugin = require("./plugins/visual-edits/babel-metadata-plugin");
-  setupDevServer = require("./plugins/visual-edits/dev-server-setup");
-}
 
 // Conditionally load health check modules only if enabled
 let WebpackHealthPlugin;
@@ -28,6 +19,8 @@ if (config.enableHealthCheck) {
   setupHealthEndpoints = require("./plugins/health-check/health-endpoints");
   healthPluginInstance = new WebpackHealthPlugin();
 }
+
+// Removed: babelMetadataPlugin and setupDevServer (Visual Edits)
 
 const webpackConfig = {
   webpack: {
@@ -73,20 +66,12 @@ const webpackConfig = {
   },
 };
 
-// Only add babel plugin if visual editing is enabled
-if (config.enableVisualEdits) {
-  webpackConfig.babel = {
-    plugins: [babelMetadataPlugin],
-  };
-}
+// Removed: Conditional babel plugin block for visual edits
 
 // Setup dev server with visual edits and/or health check
-if (config.enableVisualEdits || config.enableHealthCheck) {
+if (config.enableHealthCheck) {
   webpackConfig.devServer = (devServerConfig) => {
-    // Apply visual edits dev server setup if enabled
-    if (config.enableVisualEdits && setupDevServer) {
-      devServerConfig = setupDevServer(devServerConfig);
-    }
+    // Removed: Apply visual edits dev server setup if enabled
 
     // Add health check endpoints if enabled
     if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
