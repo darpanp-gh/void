@@ -363,6 +363,8 @@ body {
   animation: newCardHighlight 3s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
   transition: none !important; /* Disable all transitions to prevent conflicts */
   will-change: opacity, transform, box-shadow; /* Optimize animation performance */
+  border-color: rgba(0, 255, 255, 0.8) !important; /* Cyan border during highlight */
+  background: rgba(15, 15, 20, 0.9) !important; /* Slightly more visible during highlight */
 }
 
 @keyframes newCardHighlight {
