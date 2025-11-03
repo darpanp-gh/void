@@ -288,14 +288,18 @@ const Wall = () => {
         ) : confessions.length === 0 ? (
           <div className="void-empty">the void is silent</div>
         ) : (
-          confessions.map((confession) => (
+          confessions.map((confession, index) => (
             <div
               key={confession.id}
-              className="whisper whisper-fade"
+              className={`whisper whisper-card whisper-fade ${
+                draggedCard === confession.id ? 'whisper-dragging' : ''
+              }`}
               style={{
                 top: confession.position.top,
                 left: confession.position.left,
+                animationDelay: `${(index % 5) * 0.8}s`, // Stagger floating animation
               }}
+              onMouseDown={(e) => handleMouseDown(e, confession.id)}
             >
               {confession.text}
             </div>
