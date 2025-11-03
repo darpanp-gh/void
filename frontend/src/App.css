@@ -249,21 +249,24 @@ body {
   z-index: 5;
 }
 
-/* The Whispers - Confessions floating in void */
+/* The Whispers - Thoughts floating in void */
 .whisper {
   position: absolute;
-  max-width: 280px;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
+  max-width: 300px;
+  padding: 2px 4px;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85rem;
-  line-height: 1.6;
+  line-height: 1.7;
   color: #EAEAEA;
   font-weight: 300;
   opacity: 0;
   z-index: 1;
   cursor: none;
   word-wrap: break-word;
+  overflow-wrap: break-word;
   pointer-events: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Fade in animation for initial load */
