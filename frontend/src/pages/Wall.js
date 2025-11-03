@@ -233,12 +233,11 @@ const Wall = () => {
           confessions.map((confession) => (
             <div
               key={confession.id}
-              className={`whisper ${confession.isNew ? "whisper-drift" : "whisper-fade"}`}
+              className="whisper whisper-fade"
               style={{
-                top: confession.startPosition?.top || confession.position.top,
+                top: confession.position.top,
                 left: confession.position.left,
                 animationDelay: `${confession.delay}ms`,
-                "--final-top": confession.position.top,
               }}
             >
               {confession.text}
