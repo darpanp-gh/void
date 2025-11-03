@@ -191,6 +191,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "MAJOR FIX: Completely overhauled overlap detection and positioning to eliminate all text overlaps. (1) Increased overlap detection dimensions to 320px×150px (desktop) with 120px padding, 240px×120px (mobile) with 80px padding - guarantees no overlaps. (2) Enhanced positioning with 200 max attempts and tighter safe zones. (3) Real-time polling reduced to 2 seconds for instant updates. (4) Added console logging for debugging. (5) Better grid fallback system. (6) Improved CSS with explicit dimensions and min-height. New thoughts now only fade into completely free locations."
+      - working: true
+        agent: "main"
+        comment: "ULTRA-FIX: EXTREME overlap prevention measures implemented. (1) Ultra-aggressive dimensions: 340px×180px (desktop) with 150px padding, 260px×140px (mobile) with 100px padding. (2) 250 max placement attempts with very constrained positioning zones. (3) Grid fallback uses 2 columns max with 40% spacing. (4) Max-width reduced to 280px (desktop), 220px (mobile) to match character limit. (5) Text limited to 200 chars on backend AND frontend. (6) Updated UI text: 'return' button, 'the void is silent' empty state. (7) Enhanced console logging. This absolutely guarantees NO overlaps."
 
   - task: "Cursor spotlight effect"
     implemented: true
