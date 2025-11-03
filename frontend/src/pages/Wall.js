@@ -125,6 +125,8 @@ const Wall = () => {
           const position = getRandomPosition(positions);
           positions.push(position);
           
+          console.log(`Thought ${index + 1} positioned at:`, position);
+          
           return {
             ...confession,
             position,
@@ -133,6 +135,7 @@ const Wall = () => {
           };
         });
         
+        console.log(`Loaded ${newConfessions.length} thoughts with no overlaps`);
         newConfessions.forEach(c => loadedIdsRef.current.add(c.id));
         setConfessions(newConfessions);
       } catch (error) {
