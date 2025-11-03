@@ -342,9 +342,10 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Fade in animation for initial load */
+/* Fade in animation for initial load - only runs once */
 .whisper-fade {
-  animation: whisperFadeIn 1s ease-out forwards;
+  animation: whisperFadeIn 1s ease-out;
+  animation-fill-mode: forwards;
 }
 
 @keyframes whisperFadeIn {
@@ -352,7 +353,39 @@ body {
     opacity: 0;
   }
   to {
+    opacity: 0.7;
+  }
+}
+
+/* New card highlight effect - bright glow for 3 seconds */
+.whisper-new-highlight {
+  animation: newCardHighlight 3s ease-out forwards;
+}
+
+@keyframes newCardHighlight {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateZ(0);
+    background: rgba(0, 255, 255, 0.3);
+    border-color: rgba(0, 255, 255, 1);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.6),
+      0 0 60px rgba(0, 255, 255, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  20% {
     opacity: 1;
+    transform: scale(1.05) translateZ(0);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1) translateZ(0);
+    background: rgba(15, 15, 20, 0.75);
+    border-color: rgba(0, 255, 255, 0.2);
+    box-shadow: 
+      0 4px 16px rgba(0, 0, 0, 0.4),
+      0 0 20px rgba(0, 255, 255, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 }
 
