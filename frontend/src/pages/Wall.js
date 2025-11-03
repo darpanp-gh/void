@@ -333,6 +333,7 @@ const Wall = () => {
           confessions.map((confession, index) => (
             <div
               key={confession.id}
+              data-confession-id={confession.id}
               className={`whisper whisper-card whisper-fade ${
                 draggedCard === confession.id ? 'whisper-dragging' : ''
               }`}
