@@ -46,10 +46,11 @@ const Booth = () => {
           <div className="void-textarea-wrapper">
             <textarea
               value={confession}
-              onChange={(e) => setConfession(e.target.value)}
+              onChange={handleChange}
               placeholder="Type your hot take, random thought, or unpopular opinion..."
               className="void-landing-textarea"
               disabled={isSubmitting}
+              maxLength={MAX_CHARS}
             />
             <button
               type="submit"
@@ -69,6 +70,7 @@ const Booth = () => {
               </svg>
             </button>
           </div>
+          <div className="char-counter">{confession.length}/{MAX_CHARS}</div>
         </form>
 
         {showSuccess && (
