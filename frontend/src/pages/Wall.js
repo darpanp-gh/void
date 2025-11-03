@@ -61,20 +61,21 @@ const Wall = () => {
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
-    const maxAttempts = 50;
+    const maxAttempts = 100; // Increased attempts
     
     while (attempts < maxAttempts) {
       let position;
       
       if (isMobile) {
         position = {
-          top: `${Math.random() * 70 + 10}%`,
-          left: `${Math.random() * 60 + 5}%`,
+          top: `${Math.random() * 60 + 15}%`,
+          left: `${Math.random() * 50 + 10}%`,
         };
       } else {
+        // Wider distribution area
         position = {
-          top: `${Math.random() * 70 + 15}%`,
-          left: `${Math.random() * 80 + 10}%`,
+          top: `${Math.random() * 65 + 15}%`,
+          left: `${Math.random() * 75 + 12}%`,
         };
       }
       
@@ -90,18 +91,22 @@ const Wall = () => {
       attempts++;
     }
     
-    // If we couldn't find a non-overlapping position, return a position anyway
-    // but in a less crowded area (higher up or further to edges)
+    // If we couldn't find a non-overlapping position, use a grid-based fallback
+    const gridIndex = existingPositions.length;
+    const cols = isMobile ? 2 : 4;
+    const rows = Math.floor(gridIndex / cols);
+    const col = gridIndex % cols;
+    
     if (isMobile) {
       return {
-        top: `${Math.random() * 30 + 5}%`,
-        left: `${Math.random() * 80}%`,
+        top: `${20 + (rows * 25)}%`,
+        left: `${15 + (col * 40)}%`,
       };
     }
     
     return {
-      top: `${Math.random() * 40 + 5}%`,
-      left: `${Math.random() * 90 + 5}%`,
+      top: `${20 + (rows * 20)}%`,
+      left: `${15 + (col * 22)}%`,
     };
   };
 
