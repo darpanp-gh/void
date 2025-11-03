@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "@/App.css";
@@ -11,6 +11,7 @@ const Booth = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const navigate = useNavigate();
+  const textareaRef = useRef(null);
   const MAX_CHARS = 200;
 
   const handleSubmit = async (e) => {
