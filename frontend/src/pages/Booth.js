@@ -70,7 +70,6 @@ const Booth = () => {
               </svg>
             </button>
           </div>
-          <div className="char-counter">{confession.length}/{MAX_CHARS}</div>
         </form>
 
         {showSuccess && (
