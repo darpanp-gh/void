@@ -173,14 +173,14 @@ const Wall = () => {
               
               loadedIdsRef.current.add(confession.id);
               
-              // Remove highlight after 0.3 seconds (matches CSS animation duration and hover transition)
+              // Remove highlight after 0.6 seconds (smooth highlight duration)
               setTimeout(() => {
                 setConfessions(current => 
                   current.map(c => 
                     c.id === confession.id ? { ...c, isNew: false } : c
                   )
                 );
-              }, 300);
+              }, 600);
               
               return [...prev, newConfession];
             });
