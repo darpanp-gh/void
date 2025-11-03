@@ -254,8 +254,9 @@ body {
 /* The Whispers - Thoughts floating in void */
 .whisper {
   position: absolute;
-  max-width: 300px;
-  padding: 2px 4px;
+  max-width: 320px;
+  min-height: 40px;
+  padding: 4px 6px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85rem;
   line-height: 1.7;
@@ -266,6 +267,7 @@ body {
   cursor: none;
   word-wrap: break-word;
   overflow-wrap: break-word;
+  hyphens: auto;
   pointer-events: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
