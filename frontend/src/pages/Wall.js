@@ -15,25 +15,10 @@ const Wall = () => {
   const loadedIdsRef = useRef(new Set());
   const containerRef = useRef(null);
 
-  // Enhanced spotlight effect - smoother cursor following with better text revelation
+  // Spotlight effect removed - cards now highlight on hover instead
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      // Update spotlight only if not dragging
-      if (!draggedCard) {
-        const spotlight = document.querySelector(".spotlight-wall");
-        if (spotlight) {
-          spotlight.style.background = `radial-gradient(circle 280px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.35), transparent 75%)`;
-        }
-      }
-    };
-
-    document.addEventListener("mousemove", handleMouseMove);
-    // Don't hide cursor - we need it for dragging
-    
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, [draggedCard]);
+    // No spotlight needed anymore
+  }, []);
 
   // Minimal overlap detection with tighter spacing
   const checkOverlap = (pos1, pos2) => {
