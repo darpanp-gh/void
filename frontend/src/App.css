@@ -298,7 +298,6 @@ body {
     0 4px 16px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(0, 255, 255, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  animation: floatGentle 6s ease-in-out infinite;
   will-change: transform;
   transform: translateZ(0); /* GPU acceleration */
 }
