@@ -214,13 +214,14 @@ const Wall = () => {
     };
   }, [isLoading]);
 
-  // Drag handlers for card repositioning (mouse and touch) - optimized for smooth performance
+  // Drag handlers - ultra-smooth position updates (no transforms, no scale)
   const handleDragStart = (e, confessionId) => {
     e.preventDefault();
     e.stopPropagation();
     
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
+    const containerRect = containerRef.current.getBoundingClientRect();
     
     // Support both mouse and touch
     const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
@@ -230,65 +231,59 @@ const Wall = () => {
     setDragOffset({
       x: clientX - rect.left,
       y: clientY - rect.top,
-      startX: rect.left,
-      startY: rect.top
+      containerLeft: containerRect.left,
+      containerTop: containerRect.top,
+      containerWidth: containerRect.width,
+      containerHeight: containerRect.height
     });
   };
 
   const handleDragMove = (e) => {
-    if (draggedCard && containerRef.current) {
-      e.preventDefault();
-      
-      // Support both mouse and touch
-      const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-      const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-      
-      // Calculate movement delta
-      const deltaX = clientX - dragOffset.startX - dragOffset.x;
-      const deltaY = clientY - dragOffset.startY - dragOffset.y;
-      
-      // Apply transform directly to the element (no state update during drag)
-      const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
-      if (draggedElement) {
-        draggedElement.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(1.03)`;
-      }
+    if (!draggedCard) return;
+    
+    e.preventDefault();
+    
+    // Support both mouse and touch
+    const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+    
+    // Calculate new position as percentage directly
+    const left = ((clientX - dragOffset.containerLeft - dragOffset.x) / dragOffset.containerWidth) * 100;
+    const top = ((clientY - dragOffset.containerTop - dragOffset.y) / dragOffset.containerHeight) * 100;
+    
+    // Update position directly via style (no React state during drag)
+    const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
+    if (draggedElement) {
+      draggedElement.style.left = `${Math.max(0, Math.min(90, left))}%`;
+      draggedElement.style.top = `${Math.max(0, Math.min(85, top))}%`;
     }
   };
 
   const handleDragEnd = (e) => {
-    if (!draggedCard || !containerRef.current) return;
+    if (!draggedCard) return;
     
     // Support both mouse and touch
     const clientX = e.type.includes('touch') ? e.changedTouches[0].clientX : e.clientX;
     const clientY = e.type.includes('touch') ? e.changedTouches[0].clientY : e.clientY;
     
-    const containerRect = containerRef.current.getBoundingClientRect();
+    // Calculate final position
+    const left = ((clientX - dragOffset.containerLeft - dragOffset.x) / dragOffset.containerWidth) * 100;
+    const top = ((clientY - dragOffset.containerTop - dragOffset.y) / dragOffset.containerHeight) * 100;
     
-    // Calculate final position as percentage
-    const draggedElement = document.querySelector(`[data-confession-id="${draggedCard}"]`);
-    if (draggedElement) {
-      const rect = draggedElement.getBoundingClientRect();
-      const left = ((rect.left - containerRect.left) / containerRect.width) * 100;
-      const top = ((rect.top - containerRect.top) / containerRect.height) * 100;
-      
-      // Update state with final position
-      setConfessions(prev =>
-        prev.map(c =>
-          c.id === draggedCard
-            ? {
-                ...c,
-                position: {
-                  left: `${Math.max(0, Math.min(90, left))}%`,
-                  top: `${Math.max(0, Math.min(85, top))}%`
-                }
+    // Update React state with final position
+    setConfessions(prev =>
+      prev.map(c =>
+        c.id === draggedCard
+          ? {
+              ...c,
+              position: {
+                left: `${Math.max(0, Math.min(90, left))}%`,
+                top: `${Math.max(0, Math.min(85, top))}%`
               }
-            : c
-        )
-      );
-      
-      // Reset transform
-      draggedElement.style.transform = '';
-    }
+            }
+          : c
+      )
+    );
     
     setDraggedCard(null);
   };
@@ -297,7 +292,7 @@ const Wall = () => {
   useEffect(() => {
     if (draggedCard) {
       // Mouse events
-      document.addEventListener('mousemove', handleDragMove);
+      document.addEventListener('mousemove', handleDragMove, { passive: false });
       document.addEventListener('mouseup', handleDragEnd);
       
       // Touch events
