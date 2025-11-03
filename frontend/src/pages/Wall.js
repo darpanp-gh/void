@@ -35,13 +35,13 @@ const Wall = () => {
     };
   }, [draggedCard]);
 
-  // Ultra-aggressive overlap detection - guaranteed no overlaps
+  // Enhanced overlap detection for better card spacing
   const checkOverlap = (pos1, pos2) => {
     const isMobile = window.innerWidth < 768;
     
-    // Very conservative dimensions - assume maximum possible text size
-    const width = isMobile ? 260 : 340;
-    const height = isMobile ? 140 : 180;
+    // Card dimensions with padding for proper spacing
+    const width = isMobile ? 240 : 320;
+    const height = isMobile ? 120 : 160;
     
     // Convert percentage to pixels
     const viewportWidth = window.innerWidth;
@@ -52,8 +52,8 @@ const Wall = () => {
     const x2 = (parseFloat(pos2.left) / 100) * viewportWidth;
     const y2 = (parseFloat(pos2.top) / 100) * viewportHeight;
     
-    // Extreme padding to absolutely guarantee no overlaps
-    const padding = isMobile ? 100 : 150;
+    // Good spacing between cards
+    const padding = isMobile ? 80 : 100;
     
     // Check if boxes with padding overlap
     return !(
@@ -64,30 +64,30 @@ const Wall = () => {
     );
   };
 
-  // Ultra-safe positioning - ensures all text visible in viewport
+  // Improved positioning with better distribution
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
-    const maxAttempts = 250;
+    const maxAttempts = 200;
     
     while (attempts < maxAttempts) {
       let position;
       
       if (isMobile) {
-        // Mobile: constrained to ensure visibility - tighter bounds
+        // Mobile: constrained to ensure visibility
         position = {
-          top: `${Math.random() * 50 + 15}%`,  // 15-65%
-          left: `${Math.random() * 40 + 10}%`, // 10-50%
+          top: `${Math.random() * 55 + 10}%`,  // 10-65%
+          left: `${Math.random() * 45 + 5}%`,  // 5-50%
         };
       } else {
-        // Desktop: visible area only - stay well within viewport
+        // Desktop: well-distributed across viewport
         position = {
-          top: `${Math.random() * 55 + 15}%`,  // 15-70%
-          left: `${Math.random() * 60 + 10}%`, // 10-70%
+          top: `${Math.random() * 60 + 10}%`,  // 10-70%
+          left: `${Math.random() * 70 + 5}%`,  // 5-75%
         };
       }
       
-      // Check if this position is completely free
+      // Check if this position is free
       const hasOverlap = existingPositions.some(existingPos => 
         checkOverlap(position, existingPos)
       );
@@ -99,13 +99,18 @@ const Wall = () => {
       attempts++;
     }
     
-    // Vertical stacking fallback - ensures all text is visible
+    // Grid fallback for better distribution when board is crowded
     const gridIndex = existingPositions.length;
-    const verticalSpacing = isMobile ? 35 : 25;
+    const columns = isMobile ? 1 : 3;
+    const col = gridIndex % columns;
+    const row = Math.floor(gridIndex / columns);
+    
+    const colSpacing = isMobile ? 15 : 25;
+    const rowSpacing = isMobile ? 30 : 22;
     
     return {
-      top: `${15 + (gridIndex * verticalSpacing)}%`,
-      left: isMobile ? `15%` : `20%`,
+      top: `${10 + (row * rowSpacing)}%`,
+      left: `${10 + (col * colSpacing)}%`,
     };
   };
 
