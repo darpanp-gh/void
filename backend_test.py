@@ -11,7 +11,7 @@ from datetime import datetime
 import sys
 
 # Get backend URL from frontend .env
-BACKEND_URL = "https://thought-board.preview.emergentagent.com/api"
+BACKEND_URL = "https://anonymous-void.preview.emergentagent.com/api"
 
 def test_post_confession():
     """Test POST /api/confessions endpoint"""
