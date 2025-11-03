@@ -151,19 +151,25 @@ const Wall = () => {
         );
 
         if (newOnes.length > 0) {
-          const confessionsToAdd = newOnes.map((confession) => {
-            const finalPos = getRandomPosition();
-            return {
-              ...confession,
-              position: finalPos,
-              startPosition: { top: "110vh", left: finalPos.left },
-              delay: 0,
-              isNew: true,
-            };
-          });
+          setConfessions(prev => {
+            const existingPositions = prev.map(c => c.position);
+            
+            const confessionsToAdd = newOnes.map((confession) => {
+              const finalPos = getRandomPosition(existingPositions);
+              existingPositions.push(finalPos);
+              
+              return {
+                ...confession,
+                position: finalPos,
+                startPosition: { top: "110vh", left: finalPos.left },
+                delay: 0,
+                isNew: true,
+              };
+            });
 
-          confessionsToAdd.forEach(c => loadedIdsRef.current.add(c.id));
-          setConfessions(prev => [...prev, ...confessionsToAdd]);
+            confessionsToAdd.forEach(c => loadedIdsRef.current.add(c.id));
+            return [...prev, ...confessionsToAdd];
+          });
         }
       } catch (error) {
         console.error("Error polling confessions:", error);
