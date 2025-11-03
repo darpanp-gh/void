@@ -210,7 +210,7 @@ const Wall = () => {
         {isLoading ? (
           <div className="void-loading">loading thoughts...</div>
         ) : confessions.length === 0 ? (
-          <div className="void-empty">the board awaits your thoughts</div>
+          <div className="void-empty">the void is silent</div>
         ) : (
           confessions.map((confession) => (
             <div
