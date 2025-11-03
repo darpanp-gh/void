@@ -190,17 +190,17 @@ const Wall = () => {
       <div className="spotlight-wall"></div>
       
       <div className="void-header">
-        <h1 className="void-title">the wall</h1>
+        <h1 className="void-title">thought board</h1>
         <button onClick={() => navigate("/")} className="void-link">
-          return
+          return to booth
         </button>
       </div>
 
       <div className="void-space" ref={containerRef}>
         {isLoading ? (
-          <div className="void-loading">loading whispers...</div>
+          <div className="void-loading">loading thoughts...</div>
         ) : confessions.length === 0 ? (
-          <div className="void-empty">the void is silent</div>
+          <div className="void-empty">the board awaits your thoughts</div>
         ) : (
           confessions.map((confession) => (
             <div
