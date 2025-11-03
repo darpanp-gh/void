@@ -209,6 +209,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "PERFECT DRAGGING FIX - ZERO LAG ON DESKTOP: Completely eliminated laptop drag lag by switching to transform-based dragging instead of React state updates. (1) INSTANT RESPONSE: CSS transform applied directly to DOM element during drag (no React re-renders), only updates state on drop. (2) NO FLICKERING: Card never disappears - transform maintains visual position instantly without state-update delay. (3) SMOOTH 60FPS: Direct DOM manipulation with transform provides native-smooth dragging experience. (4) WORKS EVERYWHERE: Both desktop and mobile now have identical butter-smooth drag performance. (5) IMPLEMENTATION: During drag uses CSS transform, on drop calculates final position and updates React state once. Card follows cursor perfectly with zero lag or visual artifacts. Desktop dragging now matches mobile quality - instant, smooth, perfect."
+      - working: true
+        agent: "main"
+        comment: "POSITIONING & LAYOUT FIX - NO OVERLAPS WITH UI ELEMENTS: Fixed cards overlapping header and bottom badge area. (1) HEADER CLEARANCE: Adjusted positioning algorithm to start cards at 12% vertical (desktop and mobile) instead of 5%, preventing overlap with 'THOUGHT BOARD' title and 'return' button at top. (2) BOTTOM AREA ACCESS: Increased max drag position from 85% to 92% vertical, allowing cards to be dragged near the bottom where 'Made with Emergent' badge is located. (3) RIGHT EDGE CLEARANCE: Reduced max left position from 90% to 85% to avoid badge overlap at bottom-right corner. (4) CONTAINER PADDING: Increased .void-space padding-bottom from 100px to 120px to accommodate cards near bottom. (5) MOBILE OPTIMIZED: Mobile positioning adjusted to 12-85% vertical and 5-65% horizontal for better layout. Cards now never overlap header text/buttons and can be dragged to all areas including bottom."
 
   - task: "Cursor spotlight effect"
     implemented: true
