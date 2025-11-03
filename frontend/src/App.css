@@ -360,10 +360,11 @@ body {
   }
 
   .whisper {
-    max-width: 220px;
+    max-width: 240px;
+    min-height: 35px;
     font-size: 0.78rem;
     line-height: 1.6;
-    padding: 2px 3px;
+    padding: 3px 5px;
   }
 
   /* Adjust spotlight for mobile */
