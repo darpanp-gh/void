@@ -112,21 +112,19 @@ const Wall = () => {
         const response = await axios.get(`${API}/confessions`);
         const positions = [];
         
-        const newConfessions = response.data.map((confession, index) => {
+        const newConfessions = response.data.map((confession) => {
           const position = getRandomPosition(positions);
           positions.push(position);
-          
-          console.log(`✓ Thought ${index + 1} placed at safe position:`, position);
           
           return {
             ...confession,
             position,
-            delay: index * 150,
+            delay: 0, // No delay - all appear at once
             isNew: false,
           };
         });
         
-        console.log(`✅ Loaded ${newConfessions.length} thoughts - ALL positioned with NO overlaps!`);
+        console.log(`✅ Loaded ${newConfessions.length} thoughts - ALL visible in viewport!`);
         newConfessions.forEach(c => loadedIdsRef.current.add(c.id));
         setConfessions(newConfessions);
       } catch (error) {
