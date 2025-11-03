@@ -514,10 +514,16 @@ body {
   
   .whisper-dragging {
     cursor: grabbing !important;
+    transition: none !important;
+    opacity: 1 !important;
+    background: rgba(15, 15, 20, 0.95) !important;
+    border-color: rgba(0, 255, 255, 0.5) !important;
   }
   
   .whisper-card {
     background: rgba(15, 15, 20, 0.9);
+    transition: none !important; /* No transitions on touch devices */
+    animation: none !important; /* No floating on touch devices for smooth drag */
   }
   
   .void-link,
