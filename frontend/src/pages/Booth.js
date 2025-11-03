@@ -11,14 +11,15 @@ const Booth = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const navigate = useNavigate();
+  const MAX_CHARS = 200;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!confession.trim()) return;
+    if (!confession.trim() || confession.length > MAX_CHARS) return;
 
     setIsSubmitting(true);
     try {
-      await axios.post(`${API}/confessions`, { text: confession });
+      await axios.post(`${API}/confessions`, { text: confession.trim() });
       setConfession("");
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 3000);
@@ -26,6 +27,13 @@ const Booth = () => {
       console.error("Error submitting confession:", error);
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleChange = (e) => {
+    const text = e.target.value;
+    if (text.length <= MAX_CHARS) {
+      setConfession(text);
     }
   };
 
