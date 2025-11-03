@@ -163,12 +163,16 @@ const Wall = () => {
         );
 
         if (newOnes.length > 0) {
+          console.log(`🆕 ${newOnes.length} new thought(s) detected!`);
+          
           setConfessions(prev => {
             const existingPositions = prev.map(c => c.position);
             
-            const confessionsToAdd = newOnes.map((confession) => {
+            const confessionsToAdd = newOnes.map((confession, idx) => {
               const finalPos = getRandomPosition(existingPositions);
               existingPositions.push(finalPos);
+              
+              console.log(`New thought ${idx + 1} will appear at:`, finalPos);
               
               return {
                 ...confession,
