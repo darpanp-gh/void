@@ -286,7 +286,7 @@ body {
   /* No transitions - instant position updates */
 }
 
-/* Card styling - translucent mysterious theme */
+/* Card styling - translucent mysterious theme with gentle floating */
 .whisper-card {
   background: rgba(15, 15, 20, 0.75);
   border: 1px solid rgba(0, 255, 255, 0.2);
@@ -298,6 +298,7 @@ body {
     0 4px 16px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(0, 255, 255, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: floatGentle 6s ease-in-out infinite;
   will-change: transform;
   transform: translateZ(0); /* GPU acceleration */
 }
