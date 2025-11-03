@@ -455,6 +455,12 @@ body {
   
   .whisper {
     opacity: 0.9 !important;
+    cursor: default !important;
+    pointer-events: none !important;
+  }
+  
+  .whisper-card {
+    background: rgba(15, 15, 20, 0.9);
   }
   
   .void-link,
