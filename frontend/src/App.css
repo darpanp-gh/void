@@ -317,17 +317,17 @@ body {
   }
 }
 
-/* Dragging state - NO animation while dragging */
+/* Dragging state - NO animation while dragging, instant transform response */
 .whisper-dragging {
   cursor: grabbing !important;
   z-index: 100 !important;
-  transform: scale(1.03) !important;
   box-shadow: 
     0 8px 32px rgba(0, 0, 0, 0.6),
     0 0 30px rgba(0, 255, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
   animation: none !important; /* Remove floating animation while dragging */
   transition: none !important; /* Remove transition for instant response */
+  /* Transform is applied via JavaScript during drag for instant response */
 }
 
 /* Hover effect for cards */
