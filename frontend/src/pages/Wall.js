@@ -318,17 +318,20 @@ const Wall = () => {
         ) : confessions.length === 0 ? (
           <div className="void-empty">the void is silent</div>
         ) : (
-          confessions.map((confession, index) => (
+          confessions.map((confession) => (
             <div
               key={confession.id}
               data-confession-id={confession.id}
-              className={`whisper whisper-card whisper-fade ${
+              className={`whisper whisper-card ${
+                confession.isInitial ? 'whisper-fade' : ''
+              } ${
+                confession.isNew ? 'whisper-new-highlight' : ''
+              } ${
                 draggedCard === confession.id ? 'whisper-dragging' : ''
               }`}
               style={{
                 top: confession.position.top,
                 left: confession.position.left,
-                animationDelay: `${(index % 7) * 1.2}s`, // More varied stagger
               }}
               onMouseDown={(e) => handleDragStart(e, confession.id)}
               onTouchStart={(e) => handleDragStart(e, confession.id)}
