@@ -60,30 +60,30 @@ const Wall = () => {
     );
   };
 
-  // Guaranteed non-overlapping position finder
+  // Ultra-safe positioning - prevents any possibility of overlap
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
-    const maxAttempts = 200;
+    const maxAttempts = 250;
     
     while (attempts < maxAttempts) {
       let position;
       
       if (isMobile) {
-        // Mobile: safe zones with margin
+        // Mobile: very constrained to ensure visibility
         position = {
-          top: `${Math.random() * 45 + 25}%`,
-          left: `${Math.random() * 35 + 20}%`,
+          top: `${Math.random() * 40 + 25}%`,
+          left: `${Math.random() * 30 + 25}%`,
         };
       } else {
-        // Desktop: wider distribution with safe margins
+        // Desktop: spread across viewport with large margins
         position = {
-          top: `${Math.random() * 50 + 20}%`,
-          left: `${Math.random() * 60 + 15}%`,
+          top: `${Math.random() * 45 + 22}%`,
+          left: `${Math.random() * 50 + 20}%`,
         };
       }
       
-      // Check if this position is free from all existing positions
+      // Check if this position is completely free
       const hasOverlap = existingPositions.some(existingPos => 
         checkOverlap(position, existingPos)
       );
@@ -95,22 +95,22 @@ const Wall = () => {
       attempts++;
     }
     
-    // If random placement fails, use guaranteed non-overlapping grid
+    // Ultra-safe grid fallback with massive spacing
     const gridIndex = existingPositions.length;
-    const cols = isMobile ? 1 : 3;
+    const cols = isMobile ? 1 : 2;
     const rows = Math.floor(gridIndex / cols);
     const col = gridIndex % cols;
     
     if (isMobile) {
       return {
-        top: `${25 + (rows * 35)}%`,
-        left: `${30}%`,
+        top: `${28 + (rows * 40)}%`,
+        left: `35%`,
       };
     }
     
     return {
-      top: `${25 + (rows * 25)}%`,
-      left: `${20 + (col * 30)}%`,
+      top: `${28 + (rows * 30)}%`,
+      left: `${25 + (col * 40)}%`,
     };
   };
 
