@@ -183,7 +183,7 @@ const Wall = () => {
       } catch (error) {
         console.error("Error polling confessions:", error);
       }
-    }, 4000);
+    }, 2000); // Poll every 2 seconds for more real-time updates
 
     return () => clearInterval(pollInterval);
   }, [isLoading]);
