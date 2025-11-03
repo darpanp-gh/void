@@ -292,9 +292,7 @@ metadata:
   run_ui: true
 
 test_plan:
-  current_focus:
-    - "Thought Board page - test for text overlaps and positioning"
-    - "Enhanced spotlight effect and text readability"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
