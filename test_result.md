@@ -136,6 +136,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Endpoint successfully creates confessions and stores them in MongoDB. Tested via frontend."
+      - working: true
+        agent: "testing"
+        comment: "COMPREHENSIVE BACKEND TESTING COMPLETED: POST /api/confessions endpoint thoroughly tested with multiple scenarios: (1) Short, medium, and long text confessions all created successfully with proper response structure (id, text, timestamp). (2) Data persistence verified - confessions stored correctly in MongoDB. (3) Edge cases tested: empty text accepted, 10KB long text accepted, malformed requests properly rejected with 422 status. (4) All responses have correct structure and UUIDs. Backend logs show no errors. Endpoint working perfectly."
 
   - task: "GET /api/confessions endpoint"
     implemented: true
