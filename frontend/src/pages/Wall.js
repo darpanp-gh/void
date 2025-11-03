@@ -13,12 +13,12 @@ const Wall = () => {
   const loadedIdsRef = useRef(new Set());
   const containerRef = useRef(null);
 
-  // Spotlight effect - hide cursor and follow with glow
+  // Enhanced spotlight effect - smoother cursor following with better text revelation
   useEffect(() => {
     const handleMouseMove = (e) => {
       const spotlight = document.querySelector(".spotlight-wall");
       if (spotlight) {
-        spotlight.style.background = `radial-gradient(circle 250px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.4), transparent 70%)`;
+        spotlight.style.background = `radial-gradient(circle 280px at ${e.clientX}px ${e.clientY}px, rgba(0, 255, 255, 0.35), transparent 75%)`;
       }
     };
 
