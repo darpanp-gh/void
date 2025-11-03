@@ -294,6 +294,8 @@ body {
   animation: floatGentle 6s ease-in-out infinite;
   will-change: transform;
   transform: translateZ(0); /* GPU acceleration */
+  transition: all 0.3s ease;
+  opacity: 0.7;
 }
 
 /* Floating animation - subtle and smooth */
@@ -319,16 +321,25 @@ body {
   animation: none !important; /* Remove floating animation while dragging */
   transform: translateZ(0) !important; /* Reset transform to identity, keep GPU layer */
   will-change: left, top; /* Optimize position changes */
-  /* No scale, no transform animations, no visual changes */
+  opacity: 1 !important;
+  background: rgba(15, 15, 20, 0.95) !important;
+  border-color: rgba(0, 255, 255, 0.5) !important;
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(0, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Hover effect for cards - disabled during drag */
+/* Enhanced hover effect - card comes to life */
 .whisper-card:hover:not(.whisper-dragging) {
-  border-color: rgba(0, 255, 255, 0.35);
+  opacity: 1;
+  background: rgba(15, 15, 20, 0.95);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: translateY(-4px) scale(1.02) translateZ(0);
   box-shadow: 
-    0 6px 24px rgba(0, 0, 0, 0.5),
-    0 0 25px rgba(0, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(0, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Fade in animation for initial load */
