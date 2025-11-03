@@ -57,25 +57,26 @@ const Wall = () => {
     );
   };
 
-  // Get random position that doesn't overlap with existing confessions
+  // Enhanced position generation to prevent overlaps and keep thoughts within viewport
   const getRandomPosition = (existingPositions = []) => {
     const isMobile = window.innerWidth < 768;
     let attempts = 0;
-    const maxAttempts = 100; // Increased attempts
+    const maxAttempts = 150; // More attempts to find non-overlapping position
     
     while (attempts < maxAttempts) {
       let position;
       
       if (isMobile) {
+        // Mobile: tighter constraints to prevent overflow
         position = {
-          top: `${Math.random() * 60 + 15}%`,
-          left: `${Math.random() * 50 + 10}%`,
+          top: `${Math.random() * 50 + 20}%`,
+          left: `${Math.random() * 40 + 15}%`,
         };
       } else {
-        // Wider distribution area
+        // Desktop: well-distributed across viewport with safe margins
         position = {
-          top: `${Math.random() * 65 + 15}%`,
-          left: `${Math.random() * 75 + 12}%`,
+          top: `${Math.random() * 55 + 18}%`,
+          left: `${Math.random() * 65 + 15}%`,
         };
       }
       
@@ -91,22 +92,22 @@ const Wall = () => {
       attempts++;
     }
     
-    // If we couldn't find a non-overlapping position, use a grid-based fallback
+    // Enhanced grid-based fallback with better spacing
     const gridIndex = existingPositions.length;
-    const cols = isMobile ? 2 : 4;
+    const cols = isMobile ? 2 : 5;
     const rows = Math.floor(gridIndex / cols);
     const col = gridIndex % cols;
     
     if (isMobile) {
       return {
-        top: `${20 + (rows * 25)}%`,
-        left: `${15 + (col * 40)}%`,
+        top: `${22 + (rows * 28)}%`,
+        left: `${18 + (col * 42)}%`,
       };
     }
     
     return {
-      top: `${20 + (rows * 20)}%`,
-      left: `${15 + (col * 22)}%`,
+      top: `${22 + (rows * 22)}%`,
+      left: `${18 + (col * 18)}%`,
     };
   };
 
