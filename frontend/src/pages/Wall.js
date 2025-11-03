@@ -9,6 +9,8 @@ const API = `${BACKEND_URL}/api`;
 const Wall = () => {
   const [confessions, setConfessions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [draggedCard, setDraggedCard] = useState(null);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const navigate = useNavigate();
   const loadedIdsRef = useRef(new Set());
   const containerRef = useRef(null);
