@@ -64,6 +64,7 @@ const Booth = () => {
         <form onSubmit={handleSubmit} className="void-landing-form">
           <div className="void-textarea-wrapper">
             <textarea
+              ref={textareaRef}
               value={confession}
               onChange={handleChange}
               onKeyDown={handleKeyDown}
