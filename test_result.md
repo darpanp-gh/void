@@ -150,19 +150,7 @@ backend:
         comment: "Endpoint retrieves all confessions sorted by timestamp (newest first). Working correctly."
 
 frontend:
-  - task: "Cursor spotlight effect"
-    implemented: true
-    working: true
-    file: "/app/frontend/src/pages/Booth.js, /app/frontend/src/pages/Wall.js"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "main"
-        comment: "Dynamic radial gradient spotlight follows cursor on both pages. Creates intimate, focused atmosphere."
-
-  - task: "Booth page (confession submission)"
+  - task: "Ultra-minimal Booth page"
     implemented: true
     working: true
     file: "/app/frontend/src/pages/Booth.js"
@@ -172,9 +160,9 @@ frontend:
     status_history:
       - working: true
         agent: "main"
-        comment: "Submission form with rounded textarea, cyan submit button, success message, and navigation to Wall. All working."
+        comment: "Minimal submission form with small textarea, arrow submit button in bottom-right corner, subtle borders, lowercase text, IBM Plex Mono font. Perfectly aligned and centered."
 
-  - task: "Wall page (display confessions)"
+  - task: "The Whispering Void - Dynamic Wall page"
     implemented: true
     working: true
     file: "/app/frontend/src/pages/Wall.js"
@@ -184,9 +172,45 @@ frontend:
     status_history:
       - working: true
         agent: "main"
-        comment: "Displays all confessions with large spacing. Loads from backend API. Back navigation working."
+        comment: "Revolutionary floating confession wall: confessions scattered randomly like stars, new confessions drift up from bottom with 8s animation, real-time polling every 4 seconds, spotlight cursor reveals text, mobile-friendly with disabled spotlight on touch devices."
 
-  - task: "Dark theme styling with fonts"
+  - task: "Cursor spotlight effect"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.css, /app/frontend/src/pages/Wall.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Cyan radial gradient spotlight (250px radius) follows cursor on Wall page. Hides default cursor. Creates discovery experience - must shine light to read confessions. Automatically disabled on touch devices for readability."
+
+  - task: "Random positioning algorithm"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Wall.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Generates random positions for confessions across viewport. Adjusts ranges for mobile (60-70% width) vs desktop (80% width). Each confession gets unique position on load."
+
+  - task: "Real-time confession polling"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Wall.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Polls backend every 4 seconds for new confessions. Tracks loaded IDs to detect new entries. New confessions start at bottom (110vh) and drift up to random position over 8 seconds. Creates live, breathing wall effect."
+
+  - task: "Ultra-minimal dark styling"
     implemented: true
     working: true
     file: "/app/frontend/src/App.css"
@@ -196,7 +220,19 @@ frontend:
     status_history:
       - working: true
         agent: "main"
-        comment: "True black background, Space Grotesk + Inter fonts from Google Fonts, curvy rounded elements (20px/30px radius), cyan accent color. Perfect minimal aesthetic."
+        comment: "IBM Plex Mono monospace font throughout. True black bg (#000), dark grays (#222-#666) for text. Cyan accent (#00FFFF) only on Wall title. 1px subtle borders. Lowercase everything. Massive spacing. Terminal/mysterious aesthetic."
+
+  - task: "Mobile & tablet responsive design"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.css"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Mobile breakpoint at 768px. Smaller fonts, adjusted confession max-width (200px on mobile), spotlight disabled on touch devices, confessions more visible (0.8-0.9 opacity), cursors restored to normal. Tested on mobile (375x667) and tablet (768x1024)."
 
 metadata:
   created_by: "main_agent"
