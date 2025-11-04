@@ -31,6 +31,7 @@ api_router = APIRouter(prefix="/api")
 # Queue for broadcasting new confessions to SSE clients
 confession_queues: List[asyncio.Queue] = []
 
+
 # ====================================================================
 # NEW: FORBIDDEN KEYWORDS LIST (Restored from stash)
 # ====================================================================
