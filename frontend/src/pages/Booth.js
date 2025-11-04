@@ -70,7 +70,7 @@ const Booth = () => {
   return (
     <div className="void-landing">
       <div className="void-landing-content">
-        <h1 className="void-landing-title">THE VOID</h1>
+        <h1 className="void-landing-title">THE VOID.</h1>
 
         <form onSubmit={handleSubmit} className="void-landing-form">
           <div className="void-textarea-wrapper">
