@@ -125,7 +125,7 @@ async def create_confession(input: ConfessionCreate):
             # Simple, minimal, and funny message
             raise HTTPException(
                 status_code=400,
-                detail="400. That's a 'no.' Darpan doesn't live here anymore. Contact him directly.",
+                detail="Submission Filtered. Your public message about Darpan was intercepted. We advise you to contact the owner directly. This system is smarter than you think.",
             )
     # ====================================================================
 
